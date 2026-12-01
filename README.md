@@ -68,7 +68,6 @@ By [蔡嘉平]（本社群的老大）：
 
 加入方式與注意事項：
 
-* Apache DataFusion：主要目的為技術交流討論，無明確 Mentorship。
 * Apache DataFusion Comet：Private，請先表達貢獻意願後會收到入群邀請。
 * KubeRay & Ray：Private，請聯絡 [葉乃瑞]、[萬駿澔]、[吳哲御]、[陳鼎心] 其中之一加入。
 * Kubernetes & Kubespray：Private，請在 [Kubernetes Slack](https://slack.k8s.io) 開好帳號後，將 Profile 連結私訊給 mentor，由 mentor 拉進頻道。Mentor 主要維護 Kubernetes 的子專案 Kubespray，不過頻道內都可以討論 Kubernetes 貢獻（程式碼到非程式碼都有），對開源有興趣的都可以加入。
