@@ -60,9 +60,9 @@ By [蔡嘉平]（本社群的老大）：
 | [Apache DataFusion Comet](https://github.com/apache/datafusion-comet) | Rust / Scala | [apache-comet]（Private） | [Sean]★ | |
 | [Apache Mahout](https://github.com/apache/mahout) | Python / Rust / CUDA | [apache-mahout] | [冠銘]、[冠澔]、[傑凱]、[咸誠]、[冠華] | |
 | [Flyte](https://github.com/flyteorg) | Golang / Python | [flyte] | [蘇桓平]★、[吳忠全] | [flyte.md](./mentor-projects-information/flyte.md) |
-| [KubeRay](https://github.com/ray-project/kuberay) | Golang | Private | [葉乃瑞]、[萬駿澔]、[吳哲御]★ | [kuberay.md](./mentor-projects-information/kuberay.md) |
-| [Ray](https://github.com/ray-project/ray) | Python / C++ | Private | [林宥呈]、[劉奇聖]、[Rueian]、[陳鼎心]★ | [kuberay.md](./mentor-projects-information/kuberay.md) |
-| [Kubernetes](https://github.com/kubernetes/kubernetes) / [Kubespray](https://github.com/kubernetes-sigs/kubespray) | Golang / Ansible / Python | Private | [邱譯]★、[楊承昊（梯口）] | |
+| [KubeRay](https://github.com/ray-project/kuberay) | Golang | [kuberay-private]（Private） | [葉乃瑞]、[萬駿澔]、[吳哲御]★ | [kuberay.md](./mentor-projects-information/kuberay.md) |
+| [Ray](https://github.com/ray-project/ray) | Python / C++ | [kuberay-private]（Private） | [林宥呈]、[劉奇聖]、[Rueian]、[陳鼎心]★ | [kuberay.md](./mentor-projects-information/kuberay.md) |
+| [Kubernetes](https://github.com/kubernetes/kubernetes) / [Kubespray](https://github.com/kubernetes-sigs/kubespray) | Golang / Ansible / Python | [cncf-kubernetes]（Private） | [邱譯]★、[楊承昊（梯口）] | |
 | [SGLang](https://github.com/sgl-project/sglang) | Python / CUDA | [sglang] | [Cheng Jacky] | |
 | [commitizen-tools](https://github.com/commitizen-tools) | Python | [commitizen] | [李唯]、[熊大] | |
 
@@ -323,6 +323,8 @@ By [蔡嘉平]（本社群的老大）：
 [apache-datafusion]: https://opensource4you.slack.com/archives/C07JRH7J66N
 [apache-yunikorn]: https://opensource4you.slack.com/archives/C05PH5KB7NZ
 [commitizen]: https://opensource4you.slack.com/archives/C08UT4GTJGL
+[kuberay-private]: https://opensource4you.slack.com/archives/C05QYAB7KU5
+[cncf-kubernetes]: https://opensource4you.slack.com/archives/C0AC5T6BZHB
 [apache-airflow]: https://opensource4you.slack.com/archives/C07D4L435B5
 [apache-ozone]: https://opensource4you.slack.com/archives/C07PLV9QNLF
 [apache-mahout]: https://opensource4you.slack.com/archives/C09U7TR1Z9D
