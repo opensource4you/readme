@@ -56,7 +56,7 @@ By [蔡嘉平]（本社群的老大）：
 | [Apache YuniKorn](https://github.com/apache/yunikorn-core) | Golang | [apache-yunikorn] | [陳昱霖]★、[蔡嘉平]、[黃廷堯]★ | [yunikorn.md](./mentor-projects-information/yunikorn.md) |
 | [Apache Airflow](https://github.com/apache/airflow) | Python | [apache-airflow] | [劉哲佑]★、[李唯]★ | |
 | [Apache Ozone](https://github.com/apache/ozone) | Java | [apache-ozone] | [李仲恩]★、[李緒成] | |
-| [Apache DataFusion](https://github.com/apache/datafusion) | Rust | [apache-datafusion] | [Jay Zhan]★、[謝東霖]、[劉立行] | |
+| [Apache DataFusion](https://github.com/apache/datafusion) | Rust | [apache-datafusion] | [Jay Zhan]★ | |
 | [Apache DataFusion Comet](https://github.com/apache/datafusion-comet) | Rust / Scala | [apache-comet]（Private） | [Sean]★ | |
 | [Apache Mahout](https://github.com/apache/mahout) | Python / Rust / CUDA | [apache-mahout] | [冠銘]、[冠澔]、[傑凱]、[咸誠]、[冠華] | |
 | [Flyte](https://github.com/flyteorg) | Golang / Python | [flyte] | [蘇桓平]★、[吳忠全] | [flyte.md](./mentor-projects-information/flyte.md) |
@@ -301,8 +301,6 @@ By [蔡嘉平]（本社群的老大）：
 [李仲恩]: https://opensource4you.slack.com/team/U0543FN6W68
 [李緒成]: https://opensource4you.slack.com/team/U0745G8DYRW
 [Jay Zhan]: https://opensource4you.slack.com/team/U056WNB4QTE
-[謝東霖]: https://opensource4you.slack.com/team/U0511ETN3T6
-[劉立行]: https://opensource4you.slack.com/team/U05PDKL13DK
 [蘇桓平]: https://opensource4you.slack.com/team/U050WSFCVC3
 [劉奇聖]: https://opensource4you.slack.com/team/U06CSLLGQNR
 [黃廷堯]: https://opensource4you.slack.com/team/U051KFFF0C9
