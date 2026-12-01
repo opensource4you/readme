@@ -54,7 +54,7 @@ By [蔡嘉平]（本社群的老大）：
 | --- | --- | --- | --- | --- |
 | [Apache Kafka](https://github.com/apache/kafka) | Java / Scala / Python | [apache-kafka] | [蔡嘉平]★ | |
 | [Apache YuniKorn](https://github.com/apache/yunikorn-core) | Golang | [apache-yunikorn] | [陳昱霖]★、[蔡嘉平]、[黃廷堯]★ | [yunikorn.md](./mentor-projects-information/yunikorn.md) |
-| [Apache Airflow](https://github.com/apache/airflow) | Python | [apache-airflow] | [劉哲佑]★、[李唯]★ | |
+| [Apache Airflow](https://github.com/apache/airflow) | Python / TypeScript | [apache-airflow] | [劉哲佑]★、[李唯]★ | |
 | [Apache Ozone](https://github.com/apache/ozone) | Java | [apache-ozone] | [李仲恩]★、[李緒成] | |
 | [Apache DataFusion](https://github.com/apache/datafusion) | Rust | [apache-datafusion] | [Jay Zhan]★ | |
 | [Apache DataFusion Comet](https://github.com/apache/datafusion-comet) | Rust / Scala | [apache-comet]（Private） | [Sean]★ | |
