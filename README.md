@@ -56,7 +56,7 @@ By [蔡嘉平]（本社群的老大）：
 | [Apache YuniKorn](https://github.com/apache/yunikorn-core) | Golang | [apache-yunikorn] | [陳昱霖]★、[蔡嘉平]、[黃廷堯]★ | [yunikorn.md](./mentor-projects-information/yunikorn.md) |
 | [Apache Airflow](https://github.com/apache/airflow) | Python | [apache-airflow] | [劉哲佑]★、[李唯]★ | |
 | [Apache Ozone](https://github.com/apache/ozone) | Java | [apache-ozone] | [李仲恩]★、[李緒成] | |
-| [Apache DataFusion](https://github.com/apache/datafusion) | Rust | Private | [Jay Zhan]★、[謝東霖]、[劉立行] | |
+| [Apache DataFusion](https://github.com/apache/datafusion) | Rust | [apache-datafusion] | [Jay Zhan]★、[謝東霖]、[劉立行] | |
 | [Apache DataFusion Comet](https://github.com/apache/datafusion-comet) | Rust / Scala | [apache-comet]（Private） | [Sean]★ | |
 | [Apache Mahout](https://github.com/apache/mahout) | Python / Rust / CUDA | [apache-mahout] | [冠銘]、[冠澔]、[傑凱]、[咸誠]、[冠華] | |
 | [Flyte](https://github.com/flyteorg) | Golang / Python | [flyte] | [蘇桓平]★、[吳忠全] | [flyte.md](./mentor-projects-information/flyte.md) |
@@ -68,7 +68,7 @@ By [蔡嘉平]（本社群的老大）：
 
 加入方式與注意事項：
 
-* Apache DataFusion：Private，請先表達貢獻意願後會收到入群邀請。主要目的為技術交流討論，無明確 Mentorship。
+* Apache DataFusion：主要目的為技術交流討論，無明確 Mentorship。
 * Apache DataFusion Comet：Private，請先表達貢獻意願後會收到入群邀請。
 * KubeRay & Ray：Private，請聯絡 [葉乃瑞]、[萬駿澔]、[吳哲御]、[陳鼎心] 其中之一加入。
 * Kubernetes & Kubespray：Private，請在 [Kubernetes Slack](https://slack.k8s.io) 開好帳號後，將 Profile 連結私訊給 mentor，由 mentor 拉進頻道。Mentor 主要維護 Kubernetes 的子專案 Kubespray，不過頻道內都可以討論 Kubernetes 貢獻（程式碼到非程式碼都有），對開源有興趣的都可以加入。
@@ -320,6 +320,7 @@ By [蔡嘉平]（本社群的老大）：
 [sglang]: https://opensource4you.slack.com/archives/C0BR07SG5CY
 [apache-kafka]: https://opensource4you.slack.com/archives/C06MSQ9V4F3
 [apache-comet]: https://opensource4you.slack.com/archives/C0C2BRAFW02
+[apache-datafusion]: https://opensource4you.slack.com/archives/C07JRH7J66N
 [apache-yunikorn]: https://opensource4you.slack.com/archives/C05PH5KB7NZ
 [commitizen]: https://opensource4you.slack.com/archives/C08UT4GTJGL
 [apache-airflow]: https://opensource4you.slack.com/archives/C07D4L435B5
