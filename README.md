@@ -156,6 +156,7 @@ By [蔡嘉平]（本社群的老大）：
 * [從 0 成為 Apache Airflow Committer](https://blog.zhu424.dev/zh-tw/open-source-contribution/becoming-an-apache-airflow-committer-from-0/)
 * [開源之旅 - Apache Airflow Committer](https://guan404ming.com/blog/0)
 * [成為 Airflow PMC Member "I'm the PMC." "Not yet."](https://blog.wei-lee.me/posts/tech/2025/10/becoming-an-airflow-pmc-member/)
+* [從 0 到 Apache Airflow Committer](https://aaron-y-chen.github.io/posts/2026-12-01-airflow-committer/) - Aaron Chen
 
 ### Apache Ozone
 
