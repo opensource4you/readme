@@ -141,56 +141,55 @@ By [蔡嘉平]（本社群的老大）：
 
 ### Apache Kafka
 
-* [我的 Open Source 之路](https://frank-yang.medium.com/%E6%88%91%E7%9A%84-open-source-%E4%B9%8B%E8%B7%AF-97b264d771e4)
-* [我的 Open Source 之路（二）](https://frank-yang.medium.com/%E6%88%91%E7%9A%84-open-source-%E4%B9%8B%E8%B7%AF-%E4%BA%8C-0332a03d8c40)
-* [從歷史系到阿帕契﹣轉職仔的開源之路](https://medium.com/@frankvicky/892f00a65474)
+* [我的 Open Source 之路](https://frank-yang.medium.com/%E6%88%91%E7%9A%84-open-source-%E4%B9%8B%E8%B7%AF-97b264d771e4) - 楊博安
+* [我的 Open Source 之路（二）](https://frank-yang.medium.com/%E6%88%91%E7%9A%84-open-source-%E4%B9%8B%E8%B7%AF-%E4%BA%8C-0332a03d8c40) - 楊博安
+* [從歷史系到阿帕契﹣轉職仔的開源之路](https://medium.com/@frankvicky/892f00a65474) - 紀登耀
 
 ### Apache YuniKorn
 
-* [The Apache YuniKorn committer's path](https://medium.com/@chenyulin0719/the-apache-yunikorn-committers-path-800c614a2d66)
-* [參與 YuniKorn 貢獻的心得](https://www.facebook.com/share/p/1gg56eWQ73BPMtPo/)
-* [我思故我在：AI 年代的開源貢獻](https://medium.com/@poiblacktea/%E6%88%91%E6%80%9D%E6%95%85%E6%88%91%E5%9C%A8-ai-%E5%B9%B4%E4%BB%A3%E7%9A%84%E9%96%8B%E6%BA%90%E8%B2%A2%E7%8D%BB-e00df9853a43)
+* [The Apache YuniKorn committer's path](https://medium.com/@chenyulin0719/the-apache-yunikorn-committers-path-800c614a2d66) - 陳昱霖
+* [我思故我在：AI 年代的開源貢獻](https://medium.com/@poiblacktea/%E6%88%91%E6%80%9D%E6%95%85%E6%88%91%E5%9C%A8-ai-%E5%B9%B4%E4%BB%A3%E7%9A%84%E9%96%8B%E6%BA%90%E8%B2%A2%E7%8D%BB-e00df9853a43) - Wei Lai
 
 ### Apache Airflow
 
-* [從 0 成為 Apache Airflow Committer](https://blog.zhu424.dev/zh-tw/open-source-contribution/becoming-an-apache-airflow-committer-from-0/)
-* [開源之旅 - Apache Airflow Committer](https://guan404ming.com/blog/0)
-* [成為 Airflow PMC Member "I'm the PMC." "Not yet."](https://blog.wei-lee.me/posts/tech/2025/10/becoming-an-airflow-pmc-member/)
+* [從 0 成為 Apache Airflow Committer](https://blog.zhu424.dev/zh-tw/open-source-contribution/becoming-an-apache-airflow-committer-from-0/) - 劉哲佑
+* [開源之旅 - Apache Airflow Committer](https://guan404ming.com/blog/0) - 邱冠銘
+* [成為 Airflow PMC Member "I'm the PMC." "Not yet."](https://blog.wei-lee.me/posts/tech/2025/10/becoming-an-airflow-pmc-member/) - 李唯
 * [從 0 到 Apache Airflow Committer](https://aaron-y-chen.github.io/posts/2026-12-01-airflow-committer/) - Aaron Chen
 
 ### Apache Ozone
 
-* [Apache Ozone、4 個月、50 個 PR、40 個 PR Review、Committer](https://blog.peterxcli.dev/zh-tw/oss/ozone/becoming-an-ozone-committer)
+* [Apache Ozone、4 個月、50 個 PR、40 個 PR Review、Committer](https://blog.peterxcli.dev/zh-tw/oss/ozone/becoming-an-ozone-committer) - 李緒成
 
 ### Apache Gravitino
 
-* [從開源新手到 Apache Gravitino Committer 的成長之路](https://medium.com/@e850506/%E5%BE%9E%E9%96%8B%E6%BA%90%E6%96%B0%E6%89%8B%E5%88%B0-apache-gravitino-committer-%E7%9A%84%E6%88%90%E9%95%B7%E4%B9%8B%E8%B7%AF-121e374026b6)
-* [成长道路](https://abyss-lord.github.io/2025/07/13/gravitino/2025-07-13-growing-path-1)
+* [從開源新手到 Apache Gravitino Committer 的成長之路](https://medium.com/@e850506/%E5%BE%9E%E9%96%8B%E6%BA%90%E6%96%B0%E6%89%8B%E5%88%B0-apache-gravitino-committer-%E7%9A%84%E6%88%90%E9%95%B7%E4%B9%8B%E8%B7%AF-121e374026b6) - Eric Chang
+* [成长道路](https://abyss-lord.github.io/2025/07/13/gravitino/2025-07-13-growing-path-1) - pancx
 
 ### Flyte
 
 * [貢獻開源並不難：我透過「源來適你」社群成為 Flyte 核心貢獻者！](https://chishengliu.com/zh-tw/posts/become-flyte-committer/) - 劉奇聖
-* [Flyte 開源之旅 — 從開始到現在](https://medium.com/@jasonlai1218/flyte%E9%96%8B%E6%BA%90%E4%B9%8B%E6%97%85-%E5%BE%9E%E9%96%8B%E5%A7%8B%E5%88%B0%E7%8F%BE%E5%9C%A8-efcf8afeb612)
-* [如何成為 Open Source Committer (Flyte) | 大學生 21 周心得分享](https://medium.com/@future-outlier/%E5%A6%82%E4%BD%95%E6%88%90%E7%82%BAopen-source-committer-flyte-%E5%A4%A7%E5%AD%B8%E7%94%9F21%E5%91%A8%E5%BF%83%E5%BE%97%E5%88%86%E4%BA%AB-c1c486af6a9c)
-* [普通人也能做到的 Open Source 開源一年 100+ PRs 完整指南 feat. 源來適你, Flyte](https://medium.com/@future-outlier/%E6%99%AE%E9%80%9A%E4%BA%BA%E4%B9%9F%E8%83%BD%E5%81%9A%E5%88%B0%E7%9A%84-open-source-%E9%96%8B%E6%BA%90%E4%B8%80%E5%B9%B4-100-prs-%E5%AE%8C%E6%95%B4%E6%8C%87%E5%8D%97-feat-%E6%BA%90%E4%BE%86%E9%81%A9%E4%BD%A0-flyte-87b1cc29f093)
+* [Flyte 開源之旅 — 從開始到現在](https://medium.com/@jasonlai1218/flyte%E9%96%8B%E6%BA%90%E4%B9%8B%E6%97%85-%E5%BE%9E%E9%96%8B%E5%A7%8B%E5%88%B0%E7%8F%BE%E5%9C%A8-efcf8afeb612) - 賴仲哲
+* [如何成為 Open Source Committer (Flyte) | 大學生 21 周心得分享](https://medium.com/@future-outlier/%E5%A6%82%E4%BD%95%E6%88%90%E7%82%BAopen-source-committer-flyte-%E5%A4%A7%E5%AD%B8%E7%94%9F21%E5%91%A8%E5%BF%83%E5%BE%97%E5%88%86%E4%BA%AB-c1c486af6a9c) - 陳翰儒
+* [普通人也能做到的 Open Source 開源一年 100+ PRs 完整指南 feat. 源來適你, Flyte](https://medium.com/@future-outlier/%E6%99%AE%E9%80%9A%E4%BA%BA%E4%B9%9F%E8%83%BD%E5%81%9A%E5%88%B0%E7%9A%84-open-source-%E9%96%8B%E6%BA%90%E4%B8%80%E5%B9%B4-100-prs-%E5%AE%8C%E6%95%B4%E6%8C%87%E5%8D%97-feat-%E6%BA%90%E4%BE%86%E9%81%A9%E4%BD%A0-flyte-87b1cc29f093) - 陳翰儒
 
 ### 透過開源找到工作
 
 * [不尋常的找工作方式：我透過貢獻 KubeRay 開源專案找到美國跨國遠端軟體工程師職缺！](https://chishengliu.com/zh-tw/posts/join-anyscale-via-kuberay/) - 劉奇聖
-* [開源入門到加入夢幻新創！](https://medium.com/@troychiu/from-flyte-to-union-ai-%E9%96%8B%E6%BA%90%E5%85%A5%E9%96%80%E5%BF%83%E5%BE%97-6ca2dc4cd6e4)
-* [如何透過開源社群「源來適你」找到 Samsara 工作](./articles/story-job-hunting-via-community/README.md)
+* [開源入門到加入夢幻新創！](https://medium.com/@troychiu/from-flyte-to-union-ai-%E9%96%8B%E6%BA%90%E5%85%A5%E9%96%80%E5%BF%83%E5%BE%97-6ca2dc4cd6e4) - 邱譯
+* [如何透過開源社群「源來適你」找到 Samsara 工作](./articles/story-job-hunting-via-community/README.md) - 羅昱翔
 
 ### 入門心得與心法
 
-* [Open Source 開源社群的第一門課 | 如何成為 Apache Committer](https://byronhsu1230.medium.com/open-source-%E9%96%8B%E6%BA%90%E7%A4%BE%E7%BE%A4%E7%9A%84%E7%AC%AC%E4%B8%80%E9%96%80%E8%AA%B2-%E5%A6%82%E4%BD%95%E6%88%90%E7%82%BA-apache-committer-451d42e853d6)
-* [從焦慮的競賽者到 Apache Committer：我的開源救贖與攻略](https://medium.com/p/4345c74e049f)
-* [開源菜雞入門心得](https://medium.com/@Pupss_68096/%E9%96%8B%E6%BA%90%E8%8F%9C%E9%9B%9E%E5%85%A5%E9%96%80%E5%BF%83%E5%BE%97-fd54009ccf03)
-* [Open Source 入門心得](https://medium.com/@blackcatoz12321/open-source-入門心得-8130d1bf76c2)
+* [Open Source 開源社群的第一門課 | 如何成為 Apache Committer](https://byronhsu1230.medium.com/open-source-%E9%96%8B%E6%BA%90%E7%A4%BE%E7%BE%A4%E7%9A%84%E7%AC%AC%E4%B8%80%E9%96%80%E8%AA%B2-%E5%A6%82%E4%BD%95%E6%88%90%E7%82%BA-apache-committer-451d42e853d6) - 許秉倫
+* [從焦慮的競賽者到 Apache Committer：我的開源救贖與攻略](https://medium.com/p/4345c74e049f) - 黃冠澔
+* [開源菜雞入門心得](https://medium.com/@hsw2000/%E9%96%8B%E6%BA%90%E8%8F%9C%E9%9B%9E%E5%85%A5%E9%96%80%E5%BF%83%E5%BE%97-fd54009ccf03) - GiveMeOffer
+* [Open Source 入門心得](https://medium.com/@naryyeh/open-source-入門心得-8130d1bf76c2) - 葉乃瑞
 
 ### 研討會遊記
 
-* [2024 Apache CommunityOverCode 亞洲場遊記](https://chishengliu.com/zh-tw/posts/apache-communityovercode-asia-2024-coauthored/)
-* [從 Apache CommunityOverCode Asia 2025 看亞洲開源與資料基礎設施](https://blog.zhu424.dev/zh-tw/open-source-contribution/apache-coc-asia/)
+* [2024 Apache CommunityOverCode 亞洲場遊記](https://chishengliu.com/zh-tw/posts/apache-communityovercode-asia-2024-coauthored/) - 劉奇聖、劉立行
+* [從 Apache CommunityOverCode Asia 2025 看亞洲開源與資料基礎設施](https://blog.zhu424.dev/zh-tw/open-source-contribution/apache-coc-asia/) - 劉哲佑
 * [Apache CommunityOverCode Europe 2026 參與心得：Airflow Contributor Day、多語言 SDK 與 Lakehouse 趨勢](https://blog.zhu424.dev/zh-tw/open-source-contribution/apache-coc-eu/) - 劉哲佑
 * [第一次到歐洲、第一次參加 Community Over Code、第一次上台：Glasgow 分享 Apache Mahout](https://www.linkedin.com/posts/kuan-hao-h_communityovercode-apachesoftwarefoundation-share-7516250258457366528-BjTe/) - 黃冠澔
 
