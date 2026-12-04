@@ -1,10 +1,10 @@
-# Apache YuniKorn 開源貢獻紀錄 by Eason09053360（2026-10-27 ～ 2026-11-19）
+# Apache YuniKorn 開源貢獻紀錄 by Eason09053360（2026 年 11 月）
 
 - GitHub：[@Eason09053360](https://github.com/Eason09053360)
 - JIRA：[eason905](https://issues.apache.org/jira/secure/ViewProfile.jspa?name=eason905)
 - 專案：[apache/yunikorn-core](https://github.com/apache/yunikorn-core)、[yunikorn-k8shim](https://github.com/apache/yunikorn-k8shim)、[yunikorn-web](https://github.com/apache/yunikorn-web)、[yunikorn-site](https://github.com/apache/yunikorn-site)、[yunikorn-scheduler-interface](https://github.com/apache/yunikorn-scheduler-interface)、[yunikorn-release](https://github.com/apache/yunikorn-release)
 - Slack：https://opensource4you.slack.com/team/U0BQPAPCQ57
-- 日期：2026 年 10 月 27 日 ~ 2026 年 11 月 19 日
+- 日期：2026 年 11 月 1 日 ~ 2026 年 11 月 30 日
 
 ## Highlight：queue cleaner 刪掉正要放進 application 的 dynamic queue（[YUNIKORN-3539](https://issues.apache.org/jira/browse/YUNIKORN-3539) → [3547](https://issues.apache.org/jira/browse/YUNIKORN-3547) → [3557](https://issues.apache.org/jira/browse/YUNIKORN-3557)）
 
@@ -31,42 +31,31 @@
 
 ---
 
-## 總覽：2026-10-27 ～ 2026-11-19
+## 總覽
 
-**Summary**
-
-- PR：19 個 merged + 2 個 open（[清單](https://github.com/search?q=is%3Apr+org%3Aapache+YUNIKORN+in%3Atitle+author%3AEason09053360&type=pullrequests)）
-  - yunikorn-core 12、yunikorn-k8shim 3（+2 open）、yunikorn-web 1、yunikorn-site 1、yunikorn-scheduler-interface 1、yunikorn-release 1
-- JIRA：自己開了 16 張（[清單](https://issues.apache.org/jira/issues/?jql=project%20%3D%20YUNIKORN%20AND%20reporter%20%3D%20eason905)），另外認領 1 張；這 17 張裡有 15 張已 Resolved，fix version 都是 1.11.0
-- Code Review：18（[清單](https://github.com/search?q=is%3Apr+org%3Aapache+YUNIKORN+in%3Atitle+reviewed-by%3AEason09053360+-author%3AEason09053360&type=pullrequests)）
+- PR：19 個 merged（[全部 PR](https://github.com/search?q=is%3Apr+org%3Aapache+YUNIKORN+in%3Atitle+author%3AEason09053360&type=pullrequests)）+ 1 個 review 中
+  - yunikorn-core 11、yunikorn-k8shim 4、yunikorn-web 1、yunikorn-site 1、yunikorn-scheduler-interface 1、yunikorn-release 1
+- JIRA：開了 11 張（[清單](https://issues.apache.org/jira/issues/?jql=project%20%3D%20YUNIKORN%20AND%20reporter%20%3D%20eason905%20AND%20created%20%3E%3D%202026-11-01%20AND%20created%20%3C%202026-12-01)）
+- Code Review：15
 
 ### Merged PR 分類（依區域）
 
 | 分類 | 數量 |
 | --- | --- |
 | Scheduler（queue / partition / application / placement） | 8 |
+| 測試穩定性 / coverage | 4 |
 | 依賴 CVE 升級（4 個 repo） | 4 |
-| Logging（core + k8shim） | 2 |
-| 測試穩定性 / coverage | 2（+2 open） |
 | E2E 測試指令 / 文件 | 2 |
 | Web UI | 1 |
 
-主軸是 **scheduler core 裡的並行與狀態一致性問題**：queue cleaner 的 race、lock 順序、REST 讀取時的 data race、parent queue 的計數沒有清掉等等。另外修了幾個讓 `codecov/project` 在無關 PR 上隨機 fail 的不穩定測試。
+主軸是 **scheduler core 裡的並行與狀態一致性問題**：queue cleaner 的 race、REST 讀取時的 data race、application 結束後沒有清掉的 queue mapping 等等。另外修了幾個讓 `codecov/project` 在無關 PR 上隨機 fail 的不穩定測試。
 
----
+## PR（merged）
 
-## November 2026（截至 11/19）
+### Scheduler
 
-**Summary**
-
-- PR：8 merged + 1 open
-- Code Review：15
-- JIRA：開了 8 張
-
-### PR（merged）
-
-#### Scheduler
-
+- [YUNIKORN-3539 Take the partition lock in the queue cleaner before removing a queue (#1206)](https://github.com/apache/yunikorn-core/pull/1206)：`Bug 修正`
+  - 見 Highlight
 - [YUNIKORN-3547 Add a revived application to its queue under the partition lock (#1214)](https://github.com/apache/yunikorn-core/pull/1214)：`Bug 修正`
   - 見 Highlight
 - [YUNIKORN-3557 Set the tag limits on a queue recreated by a revival (#1218)](https://github.com/apache/yunikorn-core/pull/1218)：`Bug 修正`
@@ -78,33 +67,56 @@
 - [YUNIKORN-3563 Count only placeholders when the placeholder timer fires (#1220)](https://github.com/apache/yunikorn-core/pull/1220)：`Bug 修正`（commit 標題為 Check type of pod in placeholder timeout）
   - gang scheduling 的 placeholder timer 觸發時，`timeoutPlaceholderProcessing` 會把每個 pending request 都算進 `TimedOut`。沒有 placeholder data 的真實 ask 會讓 timer goroutine 直接 panic，有 data 的則被誤算成 timed out placeholder
   - PR 描述有說明觸發條件很窄，還沒在 cluster 上看過：application 在 placeholder 全部配置後仍停在 Accepted（例如 LimitRange 的預設值改了 placeholder pod 的 resource）
+- [YUNIKORN-3609 Remove the app to queue mapping when an application terminates (#1239)](https://github.com/apache/yunikorn-core/pull/1239)：`Bug 修正`
+  - `AddApplication()` 會在 `appQueueMapping` 加一筆，但只有 `removeApplication()` 會刪，而 k8shim 只在少數情況才會送這個移除。正常完成或失敗的 application 走的是 `moveTerminatedApp()`，所以每個提交過的 application 都會留下一筆，連已經刪掉的 dynamic queue 也一起留在記憶體裡
+  - 改成 application 離開 active list 時（`moveTerminatedApp()`、`cleanupExpiredApps()`）就刪掉，revive 時由 `resolveRevivedQueue()` 加回來；測試涵蓋 cleanup 先跑和 revive 先跑兩種順序
+- [YUNIKORN-3598 Send the new max in the QUEUE_MAX event of the root queue (#1236)](https://github.com/apache/yunikorn-core/pull/1236)：`Bug 修正`
+  - root queue 的 max 會隨 node 新增、移除、容量改變而更新，但 `SetMaxResource()` 在存入新值之前就用舊值送 `QUEUE_MAX` event，所以每個 event 回報的都是改變前的 max，第一個還是空的
+  - 其他 queue 走的 `setResources()` 本來就送新值 → 兩個分支都改成送新的 max
+- [YUNIKORN-3540 Return a copy of the placeholder data in GetAllPlaceholderData() (#1207)](https://github.com/apache/yunikorn-core/pull/1207)：`Bug 修正`
+  - `GetAllPlaceholderData()` 直接回傳 application 內部的 `PlaceholderData`，REST handler 在放開 application lock 之後才讀 `Count` / `Replaced` / `TimedOut`，而 scheduler 同時在 lock 下改這些欄位 → `-race` 會報 data race
+  - 改成回傳 copy；`MinResource` 建立時就 clone 過、之後不會再改，所以 shallow copy 就夠
 
-#### Web UI
+### Web UI
 
 - [YUNIKORN-3554 Show the running application counts in the queue details (yunikorn-web#287)](https://github.com/apache/yunikorn-web/pull/287)：`Bug 修正`
   - 從 YUNIKORN-2254 之後，queue 詳細頁的 Max Running Apps 和 Running Apps 不管 core 回報什麼都顯示 0，因為 `SchedulerService` 從來沒讀 REST 回傳的這兩個欄位。想查「為什麼 application 卡在滿的 queue」的人，會看到沒有 limit、也沒有東西在跑
   - core 在值為 0 時會省略欄位：缺 running 就顯示 0，缺 max 則跟 Max 那一列一樣顯示 `n/a`（0 代表 queue 沒有自己的 limit）
 
-#### 測試穩定性
+### 測試穩定性
 
 - [YUNIKORN-3548 Use unique allocation keys in the objects test helpers (#1213)](https://github.com/apache/yunikorn-core/pull/1213)：`測試`
   - `TestReplaceAllocationTracking` 在 macOS 上單獨跑 1,000 次會 panic 394 次：test helper 用 `time.Now().UnixNano()` 當 allocation key，macOS 時鐘只有微秒精度，連續建立的 allocation 會撞 key
   - 改用 UUID 後 1,000 / 1,000 通過
+- [YUNIKORN-3538 Test both input orders in the application priority sorters (#1205)](https://github.com/apache/yunikorn-core/pull/1205)：`測試`
+  - 自己的 #1203、#1207 被 `codecov/project` 判 fail，但兩個 PR 都沒碰 `sorters.go`：`sortApplications()` 的輸入來自 map，迭代順序每次不同，有些分支只在部分執行裡會跑到
+  - 新測試用固定的 list，正反兩種順序呼叫三個 sorter，每個分支每次都會跑到
+- [YUNIKORN-3542 Test stopping the dispatcher during async dispatch (yunikorn-k8shim#1130)](https://github.com/apache/yunikorn-k8shim/pull/1130)：`測試`
+  - `asyncDispatch()` 的 `case <-stop: return` 只有碰巧的時序才會在 `TestExceedAsyncDispatchLimit` 跑到，讓 #1129 的 `codecov/project` fail
+  - 新測試先卡住 handler、塞滿 event channel 再呼叫 `Stop()`，讓 goroutine 只能從 stop channel 離開
+- [YUNIKORN-3562 Test a node event for another node during node registration (yunikorn-k8shim#1138)](https://github.com/apache/yunikorn-k8shim/pull/1138)：`測試`
+  - `registerNodesInternal()` 裡 unknown node 的 `return` 只有碰巧的時序才會跑到，coverage 每次不同，讓 `codecov/project` 在無關的 PR（例如 #1137）上 fail
 
-#### E2E 測試 / 文件
+### E2E 測試 / 文件
 
 - [YUNIKORN-3560 Pass E2E_TEST after the flags in make e2e_test (yunikorn-k8shim#1137)](https://github.com/apache/yunikorn-k8shim/pull/1137)、[Fix the ginkgo commands in the e2e test guide (yunikorn-site#589)](https://github.com/apache/yunikorn-site/pull/589)：`Bug 修正` `文件`
   - `make e2e_test E2E_TEST=<suite>` 直接 `Malformed arguments`：Ginkgo 不接受 package list 後面的 flag
   - e2e 測試文件裡的 `ginkgo -r user_group_limit -v -- ...` 也是同樣問題；`ci` 指令指向已經不存在的 `test/e2e/ci`；「Launching all the tests」少了 `cd test/e2e/`，從 repo 根目錄跑會連 `pkg/` 的 unit test 一起跑
   - 註明 open 中的 #1049 也帶了一樣的一行修改，並確認兩者 merge 不會衝突
 
-### PR（open）
+### 依賴 / CVE
 
-- [YUNIKORN-3562 Test a node event for another node during node registration (yunikorn-k8shim#1138)](https://github.com/apache/yunikorn-k8shim/pull/1138)：`測試`
-  - `registerNodesInternal()` 裡 unknown node 的 `return` 只有碰巧的時序才會跑到，coverage 每次不同，讓 `codecov/project` 在無關的 PR（例如 #1137）上 fail
-  - 已有 1 個 approve
+- YUNIKORN-3541 Update golang.org/x/net to v0.62.0 for CVE fixes：`改善`（[core#1209](https://github.com/apache/yunikorn-core/pull/1209)、[k8shim#1129](https://github.com/apache/yunikorn-k8shim/pull/1129)、[scheduler-interface#180](https://github.com/apache/yunikorn-scheduler-interface/pull/180)、[release#249](https://github.com/apache/yunikorn-release/pull/249)）
+  - `golang.org/x/net` v0.61.0 有 CVE-2026-78661、CVE-2026-97045，四個 repo 一起升到 v0.62.0
+  - 10 月 review scheduler-interface 升級 Go compiler 的 CVE PR（[#179](https://github.com/apache/yunikorn-scheduler-interface/pull/179)）時，也提醒 v0.61.0 仍受到影響
 
-### Code Review
+## PR（review 中）
+
+- [YUNIKORN-3610 Inherit the child template again on config reload (#1240)](https://github.com/apache/yunikorn-core/pull/1240)：`Bug 修正`（12/2 已 merge，算在 12 月）
+  - 沒有自己 child template 的 parent queue，只有在建立時會繼承上層的 template。config reload 時 `ApplyConf()` 會用它自己設定裡的 template（nil）蓋掉，之後在底下建立的 dynamic leaf queue 就沒有任何 limit，直到 scheduler 重啟
+  - review 時 reviewer 指出，只看 queue 物件分不出 template 是繼承來的還是自己設定的 → 把繼承移進 `ApplyConf()`，跟套用設定一起做，不再依賴呼叫順序
+
+## Code Review
 
 - [YUNIKORN-3507 Account for preempting resources in quota preemption (#1210)](https://github.com/apache/yunikorn-core/pull/1210)
   - 找到另一個會讓 scheduler crash 的問題：in-flight victim 已經涵蓋 parent queue 的超出量時，`tryAcquirePreemption` 仍用原始的 allocated 判斷而通過，但 `parentPreemptableResource` 是 nil
@@ -130,63 +142,3 @@
   - approve，並提出是否要把 PR 描述裡的 partition-level probe 加成回歸測試
 - Approve：[#1211](https://github.com/apache/yunikorn-core/pull/1211), [#1219](https://github.com/apache/yunikorn-core/pull/1219), [#1227](https://github.com/apache/yunikorn-core/pull/1227), [#1232](https://github.com/apache/yunikorn-core/pull/1232), [yunikorn-k8shim#1140](https://github.com/apache/yunikorn-k8shim/pull/1140)
 - 其他：[#1217](https://github.com/apache/yunikorn-core/pull/1217), [yunikorn-k8shim#1136](https://github.com/apache/yunikorn-k8shim/pull/1136)
-
----
-
-## October 2026（10/27 起）
-
-**Summary**
-
-- PR：11 merged + 1 open
-- Code Review：3
-- JIRA：開了 8 張，另外認領 1 張（YUNIKORN-3541）
-
-### PR（merged）
-
-#### Scheduler
-
-- [YUNIKORN-3530 Clear allocatingAcceptedApps on parent queues when an application is removed (#1201)](https://github.com/apache/yunikorn-core/pull/1201)：`Bug 修正`
-  - application 在進入 Running 前被移除（例如 hard gang timeout），會在每一層 parent queue 永久佔掉一個 `maxApplications` 名額。漏掉的名額累積到 parent 的上限後，這個 parent 底下就再也跑不了新的 application，只能重啟 scheduler
-  - `setAllocatingAccepted()` 會記錄在 leaf 和每一層 parent，但 `RemoveApplication()` 只清 leaf → 新增對應的遞迴 `removeAllocatingAccepted()`
-- [YUNIKORN-3539 Take the partition lock in the queue cleaner before removing a queue (#1206)](https://github.com/apache/yunikorn-core/pull/1206)：`Bug 修正`
-  - 見 Highlight
-- [YUNIKORN-3540 Return a copy of the placeholder data in GetAllPlaceholderData() (#1207)](https://github.com/apache/yunikorn-core/pull/1207)：`Bug 修正`
-  - `GetAllPlaceholderData()` 直接回傳 application 內部的 `PlaceholderData`，REST handler 在放開 application lock 之後才讀 `Count` / `Replaced` / `TimedOut`，而 scheduler 同時在 lock 下改這些欄位 → `-race` 會報 data race
-  - 改成回傳 copy；`MinResource` 建立時就 clone 過、之後不會再改，所以 shallow copy 就夠
-- [YUNIKORN-3535 Update the parent before locking the queue in Inc/DecPreemptingResource (#1203)](https://github.com/apache/yunikorn-core/pull/1203)：`改善`
-  - `Inc/DecPreemptingResource()` 拿著自己的 lock 去呼叫 parent，一次更新會從 leaf 一路鎖到 root，違反 [concurrency guide](https://yunikorn.apache.org/docs/developer_guide/concurrency/) 的「queue 不能拿著自己的 lock 呼叫 parent 或 children」
-  - 現在沒有可觸發的 deadlock，但以後只要有 top-down 的走訪，就會跟 preemption 以 YUNIKORN-2548 同樣的方式 deadlock → 改成跟 `IncAllocatedResource()` 一樣，先呼叫 parent 再鎖自己
-
-#### Logging
-
-- [YUNIKORN-3536 Keep the per-logger level in filteredCore.With() (#1204)](https://github.com/apache/yunikorn-core/pull/1204)、[YUNIKORN-3537（yunikorn-k8shim#1127）](https://github.com/apache/yunikorn-k8shim/pull/1127)：`Bug 修正`
-  - `filteredCore.With()` 回傳的 inner core 沒有包 level filter，用 `log.Log(handle).With(...)` 衍生的 logger 會忽略 `log.<name>.level`，只套用 root level（所有 logger 裡最細的那個）
-  - 目前還沒有程式碼這樣用，所以還沒有實際影響；k8shim 有一份一樣的程式碼，一起修
-
-#### 測試穩定性
-
-- [YUNIKORN-3538 Test both input orders in the application priority sorters (#1205)](https://github.com/apache/yunikorn-core/pull/1205)：`測試`
-  - 自己的 #1203、#1207 被 `codecov/project` 判 fail，但兩個 PR 都沒碰 `sorters.go`：`sortApplications()` 的輸入來自 map，迭代順序每次不同，有些分支只在部分執行裡會跑到
-  - 新測試用固定的 list，正反兩種順序呼叫三個 sorter，每個分支每次都會跑到
-
-#### 依賴 / CVE
-
-- YUNIKORN-3541 Update golang.org/x/net to v0.62.0 for CVE fixes：`改善`（[core#1209](https://github.com/apache/yunikorn-core/pull/1209)、[k8shim#1129](https://github.com/apache/yunikorn-k8shim/pull/1129)、[scheduler-interface#180](https://github.com/apache/yunikorn-scheduler-interface/pull/180)、[release#249](https://github.com/apache/yunikorn-release/pull/249)）
-  - `golang.org/x/net` v0.61.0 有 CVE-2026-78661、CVE-2026-97045，四個 repo 一起升到 v0.62.0（scheduler-interface 那個 PR 是 11/02 開的）
-  - review scheduler-interface 升級 Go compiler 的 CVE PR（[#179](https://github.com/apache/yunikorn-scheduler-interface/pull/179)）時，也提醒 v0.61.0 仍受到影響
-
-### PR（open）
-
-- [YUNIKORN-3542 Test stopping the dispatcher during async dispatch (yunikorn-k8shim#1130)](https://github.com/apache/yunikorn-k8shim/pull/1130)：`測試`
-  - `asyncDispatch()` 的 `case <-stop: return` 只有碰巧的時序才會在 `TestExceedAsyncDispatchLimit` 跑到，讓 #1129 的 `codecov/project` fail
-  - 新測試先卡住 handler、塞滿 event channel 再呼叫 `Stop()`，讓 goroutine 只能從 stop channel 離開
-
-### Code Review
-
-- [YUNIKORN-3524 Fix event-count tests that fail when run on their own (#1202)](https://github.com/apache/yunikorn-core/pull/1202)
-  - 把三個測試單獨跑：master 上 fail、這個 PR pass，另外用 `-count=30` 和 `-race -tags deadlock` 確認
-  - 建議在 `CollectEvents()` 迴圈加註解，說明它每次都會清空 store
-- [YUNIKORN-3481 Fix orphan allocation when a removal races with scheduling (#1175)](https://github.com/apache/yunikorn-core/pull/1175)
-  - approve，並指出註解描述不精確：guard 判斷的是 bind time 被清掉，不是 RM 有沒有看過這個 allocation（node 在 `allocate()` 前被移除時，沒交出去的 allocation 一樣會被追蹤）
-- [YUNIKORN-3511 Update go compiler and net/x/http for CVE fixes (yunikorn-scheduler-interface#179)](https://github.com/apache/yunikorn-scheduler-interface/pull/179)
-  - approve，並請作者順便把 `golang.org/x/net` 升到 v0.62.0（見上方 YUNIKORN-3541）
