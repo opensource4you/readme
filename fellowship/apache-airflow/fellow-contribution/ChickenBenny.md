@@ -1,0 +1,194 @@
+# Apache Airflow 開源貢獻紀錄 by ChickenBenny（2026-10 ～ 2026-12-09）
+
+- GitHub：[@ChickenBenny](https://github.com/ChickenBenny)
+- Slack: https://opensource4you.slack.com/team/U0C8ATNHW69
+- 專案：[apache/airflow](https://github.com/apache/airflow)
+- 日期：2026 年 10 月 16 日 ～ 2026 年 12 月 9 日
+
+## 總覽
+
+- PR: 21 Merged（[清單](https://github.com/apache/airflow/pulls?q=is%3Apr+author%3AChickenBenny+is%3Amerged)）+ 2 Open
+  - 其中 7 個被加上 `backport-to-v3-4-test`，回補到 3.4 系列
+- Code Review: 3 個他人的 PR（[清單](https://github.com/apache/airflow/pulls?q=is%3Apr+reviewed-by%3AChickenBenny+-author%3AChickenBenny)）
+- Issue: 開 8 個（3 個已由自己的 PR 修掉，[清單](https://github.com/apache/airflow/issues?q=is%3Aissue+author%3AChickenBenny)）
+- Security: 回報 1 個安全性問題給 Airflow security team，已分配 CVE（尚未公開，待修正釋出、advisory 發布後補上）
+
+| PR 分類 | Merged | Open |
+| --- | ---: | ---: |
+| Task SDK / language SDK（`execution_timeout`、coordinator、Go SDK） | 8 | 0 |
+| FAB auth manager / API server（權限、登入、public user、event loop） | 10 | 0 |
+| Scheduler / Execution API（fail_fast） | 1 | 0 |
+| Dev tools / Docker image | 2 | 0 |
+| 文件 / 提案（反向代理設定、example Dags ADR） | 0 | 2 |
+
+### 貢獻主軸
+
+1. **讓 language SDK（Go / TypeScript / Java）的 task 也遵守 `execution_timeout`**：原本只有 Python task 會被 timeout 停掉。從 supervisor 端強制執行開始，接著處理 Python 與 SDK 兩邊時間來源不一致、worker 預設值沒套用、Go runtime 收到 timeout 不會停等問題，前後 4 個 PR（[#74869](https://github.com/apache/airflow/pull/74869) → [#75387](https://github.com/apache/airflow/pull/75387) → [#76359](https://github.com/apache/airflow/pull/76359) → [#77489](https://github.com/apache/airflow/pull/77489)）。
+2. **FAB auth manager 在 Airflow 3 API server 上的正確性與安全性**：API 回錯的狀態碼、未登入使用者看不到 Dag、登入 rate limit 沒套用到 API、同步查詢卡住 event loop 等問題，FAB 相關的 PR 都由 FAB maintainer vincbeck 審查。
+3. **推動 example Dags 重整**：接續 dev list 上[整理 examples 的討論](https://lists.apache.org/thread/bygm4thwmbnsks6koks7ydp90s38vvj1)，在 Airflow wiki 寫了 [Examples Refurbish additions](https://cwiki.apache.org/confluence/spaces/AIRFLOW/pages/467437560/Examples+Refurbish+additions+draft)，並寫 ADR 提案把 example Dags 改成依「使用者遇到的問題」組織（[#78116](https://github.com/apache/airflow/pull/78116)），也開 issue 規劃把 Go SDK 的 examples 與 e2e fixtures 分開（[#77731](https://github.com/apache/airflow/issues/77731)）。
+
+效能相關的 PR 都附上實測數據。
+
+---
+
+## Month: December 2026（12/01 ～ 12/09）
+
+Summary:
+- PR: 4 Merged、2 Open
+
+### PR
+
+- [Apply the FAB login rate limit to the API login endpoints - #77931](https://github.com/apache/airflow/pull/77931)：FAB｜`安全強化`（+346 / −17，10 個檔案）<br>
+  - 問題／影響：`[fab] auth_rate_limit` 只套用在 Flask 登入表單，`POST /auth/token`、`POST /auth/token/cli` 和 FAB security API login 都沒有限制，但文件寫的是「驗證請求都有 rate limit」。先回報給 Airflow security team，對方評估為 hardening 而非漏洞，建議直接開 public PR。
+  - 解法：API 端點只計算失敗（401）的登入，避免擋到每次執行都要拿 token 的 script 和 CI；達到上限回 429。因為 Flask-Limiter 只能限制 Flask view，token endpoint 直接讀寫 Flask-Limiter 的 storage，共用同一個 `[fab] auth_rate_limit`。
+  - Review：vincbeck 審查並合併。
+
+- [Fix admin user creation in the Docker image at DEBUG log level - #77631](https://github.com/apache/airflow/pull/77631)：Docker image｜`Bug 修正`（+12 / −4，回補到 3.4）<br>
+  - 問題／影響：設 `AIRFLOW__LOGGING__LOGGING_LEVEL=DEBUG` 時，docker-compose quick start 的 `airflow-init` 不會建立 admin 帳號，用 `airflow` / `airflow` 登不進去。
+  - 原因：entrypoint 用 `airflow config get-value ... | grep -q` 判斷 auth manager。DEBUG 下指令會多印 log，`grep -q` 比對到就關掉 pipe，最後一行 log 寫入時 `BrokenPipeError`，在 `set -euo pipefail` 下整條 pipeline 被當成失敗，走到「跳過建立使用者」的分支。
+  - 解法：拿掉 `-q`，讓 `grep` 讀完全部輸出；`breeze start-airflow` 用的 `entrypoint_ci.sh` 也一起修。
+
+- [Run auth manager checks off the event loop - #78278](https://github.com/apache/airflow/pull/78278)：API server｜`效能` `Bug 修正`（+220 / −41，回補到 3.4，milestone 3.4.2）<br>
+  - 問題／影響：pools、connections、variables 等授權檢查是 `async def`，但同步呼叫 auth manager。用 Keycloak auth manager 時每次檢查都是一個 HTTP request，Keycloak 回應慢時整個 API server 都會等，連 `/api/v2/monitor/health` 也一樣。
+  - 實測：Keycloak 每次延遲 1 秒時，5 個並行請求要 5.04 秒且依序處理，同時送出的無關請求也要等 4.98 秒；改成在 threadpool 執行後 5 個請求 1.01 秒完成，無關請求不用等。
+  - Review：vincbeck、pierrejeambrun 審查，由 pierrejeambrun 合併。
+
+- [Go SDK stop a task at its execution_timeout - #77489](https://github.com/apache/airflow/pull/77489)：Go SDK｜`Bug 修正` `文件`（11/23 開，12/9 合併，+935 / −71，15 個檔案）<br>
+  - 問題／影響：Go task 到了 timeout 不會收到任何訊號，要等 supervisor 60 秒後送 SIGTERM；若 task 這時回傳 `nil`，會被記成 **success**，retries 也被跳過。
+  - 解法：timeout 時 cancel task 的 `ctx`，並提供 `sdk.TaskTimeout` 讓 task 分辨是 timeout 還是 shutdown。這是 `execution_timeout` 系列的最後一個 PR。
+  - Review：uranusjr、jason810496 審查，由 jason810496 合併。
+
+- [Stop recommending FORWARDED_ALLOW_IPS="*" behind a proxy - #78042](https://github.com/apache/airflow/pull/78042)：Helm chart / 文件｜`安全強化`（Open）<br>
+  - 文件和 Helm chart 範例建議在「受信任的環境」把 `FORWARDED_ALLOW_IPS` 設成 `"*"`，但搭配文件裡的 nginx ingress 設定，任何 client 都能自己決定 API server 看到的 IP，也就能繞過 #77931 的依 IP rate limit。改成只列出 proxy 的位址範圍，並說明 `*` 的風險。
+
+- [Add an ADR for organizing example Dags around user problems - #78116](https://github.com/apache/airflow/pull/78116)：文件 / 提案（Open）<br>
+  - 以 wiki 上的 [Examples Refurbish](https://cwiki.apache.org/confluence/display/AIRFLOW/Examples+Refurbish) 計畫為基礎，補上它沒有決定的部分：example 分成 basics、scenarios、storylines 三層；所有語言共用一份「使用者問題」清單；每個 example 使用同一種 header，並當作 `doc_md`；example 不再兼作 test fixture。
+  - Review：與 jscheffl 來回討論中。
+
+### Wiki / Dev List
+
+- [Examples Refurbish additions](https://cwiki.apache.org/confluence/spaces/AIRFLOW/pages/467437560/Examples+Refurbish+additions+draft)：接續 dev list 上[整理 examples 的討論](https://lists.apache.org/thread/bygm4thwmbnsks6koks7ydp90s38vvj1)，在 wiki 補充 [Examples Refurbish](https://cwiki.apache.org/confluence/display/AIRFLOW/Examples+Refurbish) 計畫，主要內容：給新手的簡短 Tutorial 路徑、其他 example 用 tags 分類，以及一份 Go、TypeScript、Java SDK 也能照著做的起始 example 清單。
+  - Jens Scheffler（jscheffl）看過後認為方向沒問題，建議直接併回主頁面。等一週沒有其他意見後，會把內容移到主頁面，並開始在專案中開 issue 執行。
+
+---
+
+## Month: November 2026
+
+Summary:
+- PR: 13 Merged
+- Code Review: 3
+- Issue: 開 4 個
+- Security: 回報 1 個
+
+### PR：FAB auth manager
+
+- [Reduce FAB permission queries per parsed Dag from 21 to 1 - #77673](https://github.com/apache/airflow/pull/77673)：FAB｜`效能`（+44 / −4）<br>
+  - 問題／影響：Dag processor 每解析一次 Dag 就會呼叫 `sync_dag_perms`，對 7 個 Dag 權限各跑 3 個 SELECT，權限早就存在時這 21 個查詢都是白做。
+  - 解法：一次查出這個 Dag 已有的 `(action, resource)`，只對缺的呼叫 `create_permission`。查詢同時用 action 和 resource 名稱過濾，因為只用 resource 名稱的版本在 SQLite、10,000 個 Dag 時反而比 `main` 慢。
+  - 實測：
+
+    | Backend | Before | After |
+    | --- | --- | --- |
+    | SQLite | 21 queries, 5.66 ms/Dag | 1 query, 0.29 ms/Dag |
+    | Postgres 14 | 21 queries, 11.70 ms/Dag | 1 query, 0.65 ms/Dag |
+    | MySQL 8.0 | 21 queries, 18.76 ms/Dag | 1 query, 0.53 ms/Dag |
+
+- [Fix FAB user auto-registration failing with a 500 when add_user fails - #76746](https://github.com/apache/airflow/pull/76746)：FAB｜`Bug 修正`（+228 / −16）<br>
+  - provider 3.2.0 起 `add_user` 失敗時改成拋 `FabException`，但 provider 和 Flask-AppBuilder 裡的呼叫端都是用 `if not user:` 處理失敗。OAuth 等自動註冊遇到重複帳號或 DB 斷線時，不會顯示「登入失敗」，而是 500。
+
+- [Fix FAB role rename to an existing name returning 200 - #76972](https://github.com/apache/airflow/pull/76972)：FAB｜`Bug 修正`（+151 / −15）<br>
+  - 把 role 改成已存在的名稱時回 200，實際上只有權限被改、名稱沒改。改成先改名再改權限，名稱衝突回 409，與 `create_role` 一致。
+
+- [Fix FAB PATCH users rejecting a user's own username - #77234](https://github.com/apache/airflow/pull/77234)：FAB｜`Bug 修正`（+124 / −16）<br>
+  - `find_user` 比對帳號不分大小寫，但衝突檢查分大小寫，只改自己帳號大小寫或 URL 用小寫時會被誤判成 409；不在 `update_mask` 裡的欄位也會被檢查。
+  - 後續 [#77445](https://github.com/apache/airflow/pull/77445) 補上直接打真實 FAB app 與 DB 的測試，因為原本的測試都 mock 掉 `find_user`，抓不到這種 bug。
+
+- [Fix FAB public user seeing no Dags with per-Dag permissions - #77311](https://github.com/apache/airflow/pull/77311)：FAB｜`Bug 修正`（+66 / −36）<br>
+  - 設定 `[fab] auth_role_public` 且 public role 只能讀部分 Dag 時，Dag 列表是空的，但直接打開該 Dag 的網址又可以看。`get_authorized_dag_ids` 對匿名使用者直接回空集合，改成和其他檢查一樣讀 `user.perms`。
+
+- [Fix FAB public access in the API server without a Flask app context - #77538](https://github.com/apache/airflow/pull/77538)：FAB｜`Bug 修正` `文件`（+134 / −26）<br>
+  - API server 的 FastAPI 端讀了 Flask 的 `current_app`，但沒有 Flask app context，導致 `webserver_config.py` 裡的 `AUTH_ROLE_PUBLIC` 被忽略、匿名請求回 401 且沒有任何 log。改成在沒有 app context 時讀 `self.flask_app`，並更新文件推薦 `[fab] auth_role_public`。
+
+- [Keep FAB public user lookup off the API server event loop - #77599](https://github.com/apache/airflow/pull/77599)：FAB｜`效能`（+47 / −21）<br>
+  - 每個沒帶 JWT 的請求都會在 async middleware 裡用同步 session 查 public role，連線池滿時 event loop 會卡住，而且不需要登入就能觸發。改成用 async session，並加上測試確保不再使用同步 engine。
+
+### PR：Task SDK / language SDK
+
+- [Send the Python task's execution_timeout to the supervisor - #75387](https://github.com/apache/airflow/pull/75387)：Task SDK｜`Bug 修正`（+382 / −251，35 個檔案）<br>
+  - 問題／影響：#75795 之後 Python task 拿不到 `TIRunContext.execution_timeout`，supervisor 的保底 timeout 不會啟動，task 卡在 native code 時沒有東西能停掉它。但改回讀 run context 也不對：supervisor 和 runner 的值可能不同，supervisor 先送 SIGTERM 會讓 `on_kill`、retries、callbacks 都被跳過。
+  - 解法：timeout 從 task 實際定義的地方拿，Python task 由 runner 把 `task.execution_timeout` 送給 supervisor，兩邊用同一個值。
+  - Review：uranusjr、shivaam、jason810496 審查，由 jason810496 合併。
+
+- [Go SDK: send execution_timeout and use the worker's default - #76359](https://github.com/apache/airflow/pull/76359)：Go SDK / coordinator｜`Bug 修正`（+487 / −90）<br>
+  - 沒設 `execution_timeout` 的 language SDK task 改用 worker 的 `[core] default_task_execution_timeout`（與 Python task 相同），各 runtime 不必自己讀 config；Go runtime 也和 Python 一樣在 task 執行前才送 timeout，讓計時起點一致。
+
+- [Decode Go SDK date-times from the supervisor in UTC - #75737](https://github.com/apache/airflow/pull/75737)：Go SDK｜`Bug 修正`（+820 / −125）<br>
+  - Go task 拿到的 `LogicalDate` 等時間是 worker 的時區，在 `Asia/Taipei` 的 worker 上 `2026-10-27T20:00:00Z` 會格式化成 `2026-10-28`，和 Python 的 `ds` 差一天。追到是 msgpack library 用 `time.Unix` 解碼，回傳 `time.Local`。比對 Python、Java、TypeScript 的解碼方式後，修正 Go SDK 從 supervisor 解碼的所有時間，之後新增的欄位也會是 UTC。
+  - Review：uranusjr、jason810496、FrankYang0529、aaron-y-chen 審查。
+
+### PR：Scheduler / Execution API
+
+- [Fix fail_fast crash on removed tasks and stop overwriting finished TIs - #76191](https://github.com/apache/airflow/pull/76191)：Scheduler / Execution API｜`Bug 修正`（關閉 [#76190](https://github.com/apache/airflow/issues/76190)，回補到 3.4）<br>
+  - 問題／影響：`fail_fast=True` 的 Dag 在執行中移除或改名一個 task，下一個 task 失敗時 scheduler 就會 crash；重啟後還在 `running` 的 task instance 被當成 orphan 重跑，形成無限循環，連 `retries=0` 都擋不住（本地重現時約 30 分鐘跑到第 13 次）。Execution API 回報 FAILED 的 `PATCH .../state` 也會回 500，task instance 永遠不會被標成 FAILED。
+  - 原因：使用沒有版本的 bundle 時，run 會對到最新的 Dag 版本，新版本裡已經沒有那個 task，但 run 還留著它的 task instance，`_stop_remaining_tasks` 找不到 task 而拋出 `KeyError`。
+  - 解法：`_stop_remaining_tasks` 只抓還沒結束的 task instance，並跳過 Dag 裡已經不存在的 task，跟把 Dag run 標成失敗時的既有行為一致。Execution API 和 scheduler 都走這個函式，一次修掉兩條路徑。
+  - 後續：另外開 issue 追蹤更深層的問題：[#76529](https://github.com/apache/airflow/issues/76529)、[#76530](https://github.com/apache/airflow/issues/76530)。
+  - Review：由 uranusjr 合併。
+
+### PR：Dev tools
+
+- [Clarify conf_vars usage in async tests in AGENTS.md - #77628](https://github.com/apache/airflow/pull/77628)：Dev tools｜`文件`（回補到 3.4）<br>
+  - AGENTS.md 叫人把 `conf_vars` 當 decorator 用，但用在 `async def` 測試上會讓測試根本不會執行。更新規則，並用 skill eval 確認其他情境沒有受影響。
+
+### Security
+
+- 11/27 以 private report 回報 1 個安全性問題給 Airflow security team（附重現步驟、影響範圍與建議修法），12/2 確認並分配 CVE。依 ASF 安全政策，細節等修正釋出、advisory 發布後再補上。
+
+### Code Review
+
+- [Stop API responses from resolving their items on the event loop - #76537](https://github.com/apache/airflow/pull/76537)（henry3260，已合併）<br>
+  - 在本地用 pydantic 實測，發現 `Iterator` 在 `arbitrary_types_allowed` 下會被放行、到序列化時才被迭代，程式碼註解寫的理由不對，提供修正後的註解。
+- [Stop requires_access_event_log blocking the API server event loop - #76583](https://github.com/apache/airflow/pull/76583)（xchwan，已合併）<br>
+  - 指出 `dag_id=None` 時（例如 `GET /eventLogs?dag_id=...`）仍要從 query string 取得 Dag，並建議把它和 `requires_access_backfill` 共用的授權邏輯抽成一個 async helper。
+- [Keep the scheduler running when task failure handling raises - #76544](https://github.com/apache/airflow/pull/76544)（its-amann，Open；修的是我開的 [#76529](https://github.com/apache/airflow/issues/76529)）<br>
+  - 指出 savepoint 只包住 `handle_failure()`，前面載入 task、送 callback / email 的步驟出錯時 scheduler 一樣會 crash；而且 callback 在 savepoint 之前就送出，還有 retries 的 task 會觸發 `on_retry_callback`，卻被 fallback 標成 `FAILED`、不會重試。另外提醒這個改動會改變 HA scheduler 下的 commit 與 row lock 行為，應寫進 PR 說明。
+
+### Issue
+
+- [#76190 fail_fast Dag with a task removed mid-run puts the scheduler into a crash loop](https://github.com/apache/airflow/issues/76190)（已由 #76191 修正）
+- [#76529 Scheduler exits when handle_failure raises for a single task instance](https://github.com/apache/airflow/issues/76529)
+- [#76530 Execution API re-runs fail_fast handling after it fails during a task state update](https://github.com/apache/airflow/issues/76530)
+- [#77731 Go SDK: separate the examples from the e2e fixtures and rewrite them as a readable scenario](https://github.com/apache/airflow/issues/77731)：把現有的 Go SDK examples 原封不動移成 e2e fixtures，再依 Examples Refurbish 的規劃，重寫成一個完整情境、好讀的 examples。
+
+---
+
+## Month: October 2026（10/16 ～ 10/31）
+
+Summary:
+- PR: 4 Merged（另有 [#75387](https://github.com/apache/airflow/pull/75387)、[#75737](https://github.com/apache/airflow/pull/75737) 是 10 月開、11 月合併，列在 11 月）
+- Issue: 開 4 個
+
+### PR
+
+- [Enforce execution_timeout for tasks run by a language SDK - #74869](https://github.com/apache/airflow/pull/74869)：Task SDK / Execution API｜`Bug 修正`（+523 / −231，29 個檔案，關閉 [#74716](https://github.com/apache/airflow/issues/74716)）<br>
+  - 問題／影響：只有 Python task runner 會把 `execution_timeout` 告訴 supervisor，所以 Go、TypeScript、Java task 設了 timeout 也不會被停掉，mapped（`.expand()`）的 task 也一樣。
+  - 解法：Execution API 從 serialized Dag 解析 timeout 並透過 `TIRunContext` 送給所有 task，由 supervisor 統一執行；`[core] default_task_execution_timeout` 也透過 serialized Dag 的 `client_defaults` 套用到 language SDK task。趁 3.4.0 正式版之前調整 supervisor 訊息，避免之後要做 schema migration。
+  - Review：jason810496、henry3260、Andrushika 審查，由 jason810496 合併。
+
+- [Warn about oversized task state values from language SDK tasks - #74945](https://github.com/apache/airflow/pull/74945)：coordinator｜`Bug 修正`（+62 / −9，關閉 [#74944](https://github.com/apache/airflow/issues/74944)，回補到 3.4）<br>
+  - Python task 寫入超過 `[state_store] max_value_storage_bytes` 的值會在 task log 警告，language SDK task 卻不會。依 review 意見把檢查放在 supervisor，一次涵蓋 Go、TypeScript、Java，並移除三個 SDK 裡留著的 TODO。
+
+- [Fix Go SDK build on 32-bit targets - #75551](https://github.com/apache/airflow/pull/75551)：Go SDK｜`Bug 修正`（+78 / −13，回補到 3.4）<br>
+  - Go SDK 在 `int` 是 32 bit 的平台（`386`、`arm`、`mipsle`）編譯不過，`airflow-go-pack --goarch=arm` 無法替 32-bit worker 打包。修好編譯後又發現 `parseRetentionDays` 在 32-bit 上會溢位，一併修正，並在 386、arm、mipsle 上跑過 `go test` / `go vet`。
+
+- [Report language SDK runtime launch failures in the task log - #75561](https://github.com/apache/airflow/pull/75561)：coordinator｜`Bug 修正`（+520 / −140，關閉 [#75557](https://github.com/apache/airflow/issues/75557)，回補到 3.4）<br>
+  - 問題／影響：language SDK runtime 啟動失敗時（找不到 `@task.stub` artifact、沒裝 `java`、schema 版本不支援、runtime 連線前就結束等），這次嘗試完全沒有 task log，runtime 已經印出的錯誤訊息也被丟掉，使用者只能看到 scheduler 的「state mismatch」。
+  - 解法：把 task instance 開始之前的所有失敗統一轉成 `TaskLaunchError`，讓 supervisor 把原因和 runtime 輸出寫進 task log。
+  - Review：uranusjr、amoghrajesh、jason810496 審查。
+
+### Issue
+
+- [#74944 Language SDK task state writes skip the max_value_storage_bytes warning](https://github.com/apache/airflow/issues/74944)（已由 #74945 修正）
+- [#75394 Make the supervisor the only clock for execution_timeout](https://github.com/apache/airflow/issues/75394)：整理 Python 與 language SDK task 在 timeout 時的行為差異表，提議由 supervisor 統一計時。
+- [#75547 Serialized tasks repeat timedelta fields that match client_defaults](https://github.com/apache/airflow/issues/75547)：`timedelta` 欄位永遠不會被判定為等於預設值，每個 serialized task 都會重複帶著這些欄位。
+- [#75557 Language SDK task gets no task log when its runtime cannot launch](https://github.com/apache/airflow/issues/75557)（已由 #75561 修正）
