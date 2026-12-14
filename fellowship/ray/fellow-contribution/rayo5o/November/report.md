@@ -9,7 +9,7 @@
 
 - **Found 10 Ray Data problems myself and opened a PR for each over two months; 5 are merged** ([merged PRs](https://github.com/ray-project/ray/pulls?q=is%3Apr+author%3Arayo5o+is%3Amerged)). This month [#68072](https://github.com/ray-project/ray/pull/68072), [#67266](https://github.com/ray-project/ray/pull/67266), [#67192](https://github.com/ray-project/ray/pull/67192) and [#67283](https://github.com/ray-project/ray/pull/67283) merged. The root cause behind [#68089](https://github.com/ray-project/ray/issues/68089) is also fixed in pandas ([pandas-dev/pandas#72655](https://github.com/pandas-dev/pandas/pull/72655), in 3.1.3).
 - **Five failures on default settings, each with a fix PR opened this month**: `groupby` after the new default disk shuffle silently splits a key into two groups when blocks disagree on int vs float ([#68983](https://github.com/ray-project/ray/pull/68983)); `iter_torch_batches()` fails with only `ray[data]` installed, on every release since 2.51.0 ([#68854](https://github.com/ray-project/ray/pull/68854)); reading a list of local files fails without aiohttp ([#69031](https://github.com/ray-project/ray/pull/69031)); `union` with `from_pandas` breaks `sort` and `iter_batches` ([#68775](https://github.com/ray-project/ray/pull/68775)); `write_json` fails on date columns with pandas 3 ([#68619](https://github.com/ray-project/ray/pull/68619)).
-- **Reviewed 40 Ray Data PRs; in 20 of them the author changed the code, tests or description because of my review**, each checked against its merge base. For example: [#68613](https://github.com/ray-project/ray/pull/68613) made the whole shuffle job fail when a worker was killed mid-write (3 of 3 runs), now fixed; [#66402](https://github.com/ray-project/ray/pull/66402), a security fix, made a normal multi-file Parquet read crash the driver, fixed the same day; [#68754](https://github.com/ray-project/ray/pull/68754) now uses my test and cites my 31-35% speedup.
+- **Reviewed 40 Ray Data PRs; in 20 of them the author changed the code, tests or description because of my review**, each checked against its merge base. For example: [#68613](https://github.com/ray-project/ray/pull/68613) made the whole shuffle job fail when a worker was killed mid-write (3 of 3 runs), now fixed; [#66402](https://github.com/ray-project/ray/pull/66402), a security fix, made a normal multi-file Parquet read crash the driver, fixed the same day; [#68754](https://github.com/ray-project/ray/pull/68754) now uses my test and cites my measurements (about a third faster at 4 CPUs).
 
 ## Summary
 
@@ -30,12 +30,12 @@
 - Without aiohttp, reading a list of 4 local files failed 20 of 20 times for each of `read_parquet`, `read_csv` and `read_json`; 0 of 20 after the fix.
 
 #### [#68983](https://github.com/ray-project/ray/pull/68983) [Data] Fix hash shuffle splitting int/float keys and failing on null-typed columns (open)
-- Fixes my issue [#68982](https://github.com/ray-project/ray/issues/68982). Numeric keys are hashed as int64, so `1` and `1.0` land in the same group, and the reduce step promotes types when concatenating blocks.
+- Fixes my issue [#68982](https://github.com/ray-project/ray/issues/68982). Numeric keys are hashed as int64, so `1` and `1.0` land in the same partition, and the reduce step promotes types when concatenating blocks.
 - Integer keys partition exactly as before, and reverting either change fails its own new tests.
 
 #### [#68854](https://github.com/ray-project/ray/pull/68854) [Data] Don't require Ray Train in iter_torch_batches outside Ray Train (open)
 - Fixes my issue [#68853](https://github.com/ray-project/ray/issues/68853). Ray Train is imported only for `device="auto"`.
-- In a fresh venv without pydantic, `iter_torch_batches()` now works on every device; the new test fails on master.
+- In a fresh venv without pydantic, `iter_torch_batches()` now works with both `device="auto"` and `"cpu"`; the new test fails on master.
 
 #### [#68775](https://github.com/ray-project/ray/pull/68775) [Data] Convert mismatched block types in DelegatingBlockBuilder (open)
 - Fixes my issue [#68654](https://github.com/ray-project/ray/issues/68654). The builder converts a mismatched block to its own type with the existing helper.
@@ -59,7 +59,7 @@
 
 #### [#67283](https://github.com/ray-project/ray/pull/67283) [Data] Join dense chunks once when converting multi-chunk tensor columns to pandas (merged)
 - Continued from the October report. Merged on 2026-11-25.
-- Re-checked it on current master before the stale bot closed it ([comment](https://github.com/ray-project/ray/pull/67283#issuecomment-7092901640)).
+- Re-checked it on current master before the stale bot would have closed it ([comment](https://github.com/ray-project/ray/pull/67283#issuecomment-7092901640)).
 
 ## Opened issues
 
@@ -159,7 +159,7 @@
 
 #### [#68522](https://github.com/ray-project/ray/pull/68522) [Data] Fix disk shuffle directory leaks on mid-map cancellation (by @Yin-1022)
 - Makes disk shuffle teardown remove the map directories of tasks cancelled before they return a handle.
-- Found the revised cleanup leaked the directory when the driver exited quickly (3 of 3 runs); the author adopted my cleanup order ([reply](https://github.com/ray-project/ray/pull/68522#discussion_r4769945437)). Approved.
+- Found the revised cleanup leaked the directory when a cancelled mapper was stuck past the 5 s wait and the driver exited right away (3 of 3 runs); the author adopted my cleanup order ([reply](https://github.com/ray-project/ray/pull/68522#discussion_r4769945437)). Approved.
 
 #### [#68452](https://github.com/ray-project/ray/pull/68452) [Data] Fix integer `/` truncation and narrow-column wraparound in expressions (by @AarryaSaraf, merged)
 - Makes integer `/` divide as floats on Arrow blocks and widens small pandas columns next to a Python number, so both block formats give Python's answer.
@@ -183,7 +183,7 @@
 
 #### [#68557](https://github.com/ray-project/ray/pull/68557) [Data] Isolate files with unknown size estimates in V2 read tasks (by @zzchun)
 - Gives each file without a size its own V2 read task, so reads can start while listing is still running.
-- Measured 10,000 tiny files going from 200 to 10,000 read tasks (about 6 → 60 s). The author capped it; a maintainer later cited the finding ([review](https://github.com/ray-project/ray/pull/68557#pullrequestreview-6108222349)).
+- Measured 10,000 tiny files going from 200 to 10,000 read tasks (about 6 → 60 s). The author first capped it, then switched to a fixed size estimate after a maintainer asked, citing my finding that URL lists already used one task per file ([review](https://github.com/ray-project/ray/pull/68557#pullrequestreview-6108222349)).
 
 #### [#68603](https://github.com/ray-project/ray/pull/68603) [Data] Preserve join suffixes for nested payload columns (by @zzchun)
 - Makes `Dataset.join` add `left_suffix` / `right_suffix` to list and struct columns too, so two same-name feature-vector columns no longer come back with duplicate names.
@@ -219,7 +219,7 @@
 
 #### [#68820](https://github.com/ray-project/ray/pull/68820) [Data] Remove V1 fallbacks from read_csv and read_json (by @NightWing1998, merged)
 - Makes `read_csv` and `read_json` stay on DataSource V2 when `arrow_open_stream_args` sets `compression`, instead of silently falling back to the V1 reader.
-- Found three changes no test caught and a valid option the PR rejected; the author adopted all three points ([second review](https://github.com/ray-project/ray/pull/68820#pullrequestreview-6225581370)).
+- Found three changes no test caught and a valid option the PR rejected; the author accepted the option and added tests for the uncaught changes ([second review](https://github.com/ray-project/ray/pull/68820#pullrequestreview-6225581370)).
 
 #### [#68829](https://github.com/ray-project/ray/pull/68829) [Data] Stop push-based shuffle from growing the driver remote-fn cache (by @bit0620)
 - Stops push-based shuffle from creating new remote functions on every run.
