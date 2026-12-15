@@ -1,40 +1,44 @@
-# Apache Airflow 開源貢獻紀錄 by ChickenBenny（2026-10 ～ 2026-12-09）
+# Apache Airflow 開源貢獻紀錄 by ChickenBenny（2026-10 ～ 2026-12-15）
 
 - GitHub：[@ChickenBenny](https://github.com/ChickenBenny)
-- Slack: https://opensource4you.slack.com/team/U0C8ATNHW69
+- Slack：https://opensource4you.slack.com/team/U0C8ATNHW69
 - 專案：[apache/airflow](https://github.com/apache/airflow)
-- 日期：2026 年 10 月 16 日 ～ 2026 年 12 月 9 日
+- 日期：2026 年 10 月 16 日 ～ 2026 年 12 月 15 日
 
 ## 總覽
 
-- PR: 21 Merged（[清單](https://github.com/apache/airflow/pulls?q=is%3Apr+author%3AChickenBenny+is%3Amerged)）+ 2 Open
+- PR: 21 Merged（[清單](https://github.com/apache/airflow/pulls?q=is%3Apr+author%3AChickenBenny+is%3Amerged)）+ 4 Open
   - 其中 7 個被加上 `backport-to-v3-4-test`，回補到 3.4 系列
-- Code Review: 3 個他人的 PR（[清單](https://github.com/apache/airflow/pulls?q=is%3Apr+reviewed-by%3AChickenBenny+-author%3AChickenBenny)）
+- Code Review: 11 個他人的 PR（[清單](https://github.com/apache/airflow/pulls?q=is%3Apr+reviewed-by%3AChickenBenny+-author%3AChickenBenny)）
 - Issue: 開 8 個（3 個已由自己的 PR 修掉，[清單](https://github.com/apache/airflow/issues?q=is%3Aissue+author%3AChickenBenny)）
+- RC Testing: 2（3.4.0rc2、3.4.1rc1）
 - Security: 回報 1 個安全性問題給 Airflow security team，已分配 CVE（尚未公開，待修正釋出、advisory 發布後補上）
 
 | PR 分類 | Merged | Open |
 | --- | ---: | ---: |
-| Task SDK / language SDK（`execution_timeout`、coordinator、Go SDK） | 8 | 0 |
+| Task SDK / language SDK（`execution_timeout`、coordinator、Go SDK） | 8 | 1 |
 | FAB auth manager / API server（權限、登入、public user、event loop） | 10 | 0 |
+| Keycloak auth manager（登入、登出的錯誤處理） | 0 | 2 |
 | Scheduler / Execution API（fail_fast） | 1 | 0 |
 | Dev tools / Docker image | 2 | 0 |
-| 文件 / 提案（反向代理設定、example Dags ADR） | 0 | 2 |
+| 文件（反向代理設定） | 0 | 1 |
 
 ### 貢獻主軸
 
-1. **讓 language SDK（Go / TypeScript / Java）的 task 也遵守 `execution_timeout`**：原本只有 Python task 會被 timeout 停掉。從 supervisor 端強制執行開始，接著處理 Python 與 SDK 兩邊時間來源不一致、worker 預設值沒套用、Go runtime 收到 timeout 不會停等問題，前後 4 個 PR（[#74869](https://github.com/apache/airflow/pull/74869) → [#75387](https://github.com/apache/airflow/pull/75387) → [#76359](https://github.com/apache/airflow/pull/76359) → [#77489](https://github.com/apache/airflow/pull/77489)）。
+1. **讓 language SDK（Go / TypeScript / Java）的 task 也遵守 `execution_timeout`**：原本只有 Python task 會被 timeout 停掉。從 supervisor 端強制執行開始，接著處理 Python 與 SDK 兩邊時間來源不一致、worker 預設值沒套用、Go runtime 收到 timeout 不會停等問題，前後 4 個 PR（[#74869](https://github.com/apache/airflow/pull/74869) → [#75387](https://github.com/apache/airflow/pull/75387) → [#76359](https://github.com/apache/airflow/pull/76359) → [#77489](https://github.com/apache/airflow/pull/77489)），後續 [#78629](https://github.com/apache/airflow/pull/78629) 審查中。
 2. **FAB auth manager 在 Airflow 3 API server 上的正確性與安全性**：API 回錯的狀態碼、未登入使用者看不到 Dag、登入 rate limit 沒套用到 API、同步查詢卡住 event loop 等問題，FAB 相關的 PR 都由 FAB maintainer vincbeck 審查。
-3. **推動 example Dags 重整**：接續 dev list 上[整理 examples 的討論](https://lists.apache.org/thread/bygm4thwmbnsks6koks7ydp90s38vvj1)，在 Airflow wiki 寫了 [Examples Refurbish additions](https://cwiki.apache.org/confluence/spaces/AIRFLOW/pages/467437560/Examples+Refurbish+additions+draft)，並寫 ADR 提案把 example Dags 改成依「使用者遇到的問題」組織（[#78116](https://github.com/apache/airflow/pull/78116)），也開 issue 規劃把 Go SDK 的 examples 與 e2e fixtures 分開（[#77731](https://github.com/apache/airflow/issues/77731)）。
+3. **推動 example Dags 重整**：在 dev list 上參與[整理 examples 的討論](https://lists.apache.org/thread/bygm4thwmbnsks6koks7ydp90s38vvj1)，先寫 ADR 提案把 example Dags 改成依「使用者遇到的問題」組織（[#78116](https://github.com/apache/airflow/pull/78116)），再依 review 意見把內容併入 Airflow wiki 的 [Examples Refurbish](https://cwiki.apache.org/confluence/display/AIRFLOW/Examples+Refurbish) 主頁面，也開 issue 規劃把 Go SDK 的 examples 與 e2e fixtures 分開（[#77731](https://github.com/apache/airflow/issues/77731)）。
 
-效能相關的 PR 都附上實測數據。
+[#77673](https://github.com/apache/airflow/pull/77673)、[#78278](https://github.com/apache/airflow/pull/78278) 附上修改前後的實測數據。
 
 ---
 
-## Month: December 2026（12/01 ～ 12/09）
+## Month: December 2026（12/01 ～ 12/15）
 
 Summary:
-- PR: 4 Merged、2 Open
+- PR: 4 Merged、4 Open
+- Code Review: 8
+- RC Testing: 1
 
 ### PR
 
@@ -55,20 +59,54 @@ Summary:
 
 - [Go SDK stop a task at its execution_timeout - #77489](https://github.com/apache/airflow/pull/77489)：Go SDK｜`Bug 修正` `文件`（11/23 開，12/9 合併，+935 / −71，15 個檔案）<br>
   - 問題／影響：Go task 到了 timeout 不會收到任何訊號，要等 supervisor 60 秒後送 SIGTERM；若 task 這時回傳 `nil`，會被記成 **success**，retries 也被跳過。
-  - 解法：timeout 時 cancel task 的 `ctx`，並提供 `sdk.TaskTimeout` 讓 task 分辨是 timeout 還是 shutdown。這是 `execution_timeout` 系列的最後一個 PR。
+  - 解法：timeout 時 cancel task 的 `ctx`，並提供 `sdk.TaskTimeout` 讓 task 分辨是 timeout 還是 shutdown。
   - Review：uranusjr、jason810496 審查，由 jason810496 合併。
 
 - [Stop recommending FORWARDED_ALLOW_IPS="*" behind a proxy - #78042](https://github.com/apache/airflow/pull/78042)：Helm chart / 文件｜`安全強化`（Open）<br>
   - 文件和 Helm chart 範例建議在「受信任的環境」把 `FORWARDED_ALLOW_IPS` 設成 `"*"`，但搭配文件裡的 nginx ingress 設定，任何 client 都能自己決定 API server 看到的 IP，也就能繞過 #77931 的依 IP rate limit。改成只列出 proxy 的位址範圍，並說明 `*` 的風險。
 
-- [Add an ADR for organizing example Dags around user problems - #78116](https://github.com/apache/airflow/pull/78116)：文件 / 提案（Open）<br>
-  - 以 wiki 上的 [Examples Refurbish](https://cwiki.apache.org/confluence/display/AIRFLOW/Examples+Refurbish) 計畫為基礎，補上它沒有決定的部分：example 分成 basics、scenarios、storylines 三層；所有語言共用一份「使用者問題」清單；每個 example 使用同一種 header，並當作 `doc_md`；example 不再兼作 test fixture。
-  - Review：與 jscheffl 來回討論中。
+- [Let stub tasks use the worker's default execution_timeout - #78629](https://github.com/apache/airflow/pull/78629)：Task SDK / Dag processing｜`Bug 修正` `文件`（Open，+123 / −0）<br>
+  - 問題／影響：沒設 `execution_timeout` 的 stub task 會一直用 Dag processor 的預設值，而不是 worker 的；明確設成 `None` 也關不掉 timeout，因為 `None` 在序列化時會被丟掉。
+  - 解法：`client_defaults` 不再帶 `execution_timeout`；stub 只在有設定時才存值，明確設 `None` 時存成 `0`，代表沒有 timeout。mapped stub 也一樣。
+
+- [Return 503 from Keycloak login and logout when Keycloak is down - #78633](https://github.com/apache/airflow/pull/78633)：Keycloak｜`Bug 修正`（Open，+79 / −30）<br>
+  - 問題／影響：Keycloak 連不上或回 5xx 時，`/auth/login` 和 `/auth/logout` 會回 500。
+  - 解法：改回 503「Keycloak is unavailable」，與 `/auth/login/cli`、`/auth/login_callback` 一致；登出時只有需要把 `id_token` 送給 Keycloak 才會連線。
+  - Review：vincbeck 已 Approve。
+
+- [Return 403 for every refused Keycloak password login - #78708](https://github.com/apache/airflow/pull/78708)：Keycloak｜`Bug 修正`（Open，+58 / −25）<br>
+  - 問題／影響：`/auth/token` 和 `/auth/token/cli` 只處理 Keycloak 的 401。帳號停用、帳號有待完成的動作、client 沒開 Direct Access Grants 時，Keycloak 回的是 400，API server 就變成 500。
+  - 解法：Keycloak 拒絕登入時一律回 403，並在 log 記下回應碼和 OAuth error。在 Keycloak 26.3.0 和 23.0.6 上驗證過。
+
+### PR（已關閉，內容移到 wiki）
+
+- [Add an ADR for organizing example Dags around user problems - #78116](https://github.com/apache/airflow/pull/78116)：文件 / 提案<br>
+  - 提案把 example 依「使用者遇到的問題」組織，所有語言共用一份清單，example 不再兼作 test fixture。jscheffl 審查後，規劃的部分改放到 wiki，讓大家只需要看一個地方，所以自行關閉這個 PR。
+
+### Code Review
+
+- [Exclude stale Dags when checking co-located Dag source permissions - #78637](https://github.com/apache/airflow/pull/78637)（shivakumar777-web，Open）<br>
+  - 指出要求的 Dag 本身也是 stale 時，權限檢查會被跳過並回傳完整原始碼，指定舊的 `version_number` 時也一樣。在本地重現後，建議參考 #74576 的做法並為兩種情況補測試。
+- [Return 422 for SQLite integer overflow in API requests - #78092](https://github.com/apache/airflow/pull/78092)（HankyStyle，Open）<br>
+  - 用 PostgreSQL 實測，指出 `requires_access_backfill` 也有同樣的 integer overflow 問題。另外指出 `_UniqueConstraintErrorHandler` 遇到不處理的例外時會讓 Starlette 沒有回應，建議在 base class 一併改成 re-raise。
+- [Delete a user's database sessions however large the session table is - #78269](https://github.com/apache/airflow/pull/78269)（potiuk，Open）<br>
+  - 建議先 commit 新密碼再清 session：密碼變更生效後舊 session 就會失效，不用等整張表掃完，也可以省掉第二次掃描。
+- [TS SDK: Accept named cron lists and croniter aliases - #78444](https://github.com/apache/airflow/pull/78444)（guan404ming，已合併）<br>
+  - 對照 Python 和 Go SDK，指出還缺 croniter 的 `R` 隨機值，以及大小寫不同的 alias（例如 `@Daily`）。
+- [TS SDK: Honor doXcomPush for native Dag tasks - #78441](https://github.com/apache/airflow/pull/78441)（guan404ming，已合併）<br>
+  - 指出 `doXcomPush: false` 時，下游 task 的錯誤訊息會誤導使用者，建議在訊息中提到這個設定。
+- [Pin task_type and _task_module for Java SDK tasks - #78674](https://github.com/apache/airflow/pull/78674)（jason810496，已合併）<br>
+  - 確認 core 只把這兩個欄位當字串比對、不會 import，並 Approve。
+- [TS SDK: Keep the supervisor error detail in client errors - #78698](https://github.com/apache/airflow/pull/78698)（guan404ming，Open）：Approve。
+- [Return NotImplemented from SerializedBaseDeadlineReference.\_\_eq\_\_ - #79016](https://github.com/apache/airflow/pull/79016)（itzzdev09，Open）：確認與 SDK 的 `BaseDeadlineReference` 行為一致，並 Approve。
+
+### RC Testing
+
+- [Apache Airflow 3.4.1 測試 - #78178](https://github.com/apache/airflow/issues/78178)：用 docker-compose quick start 測試 3.4.1rc1，並與 3.4.0 對照，確認 #76191（fail_fast）和 #77631（建立 admin 帳號）的修正有效。
 
 ### Wiki / Dev List
 
-- [Examples Refurbish additions](https://cwiki.apache.org/confluence/spaces/AIRFLOW/pages/467437560/Examples+Refurbish+additions+draft)：接續 dev list 上[整理 examples 的討論](https://lists.apache.org/thread/bygm4thwmbnsks6koks7ydp90s38vvj1)，在 wiki 補充 [Examples Refurbish](https://cwiki.apache.org/confluence/display/AIRFLOW/Examples+Refurbish) 計畫，主要內容：給新手的簡短 Tutorial 路徑、其他 example 用 tags 分類，以及一份 Go、TypeScript、Java SDK 也能照著做的起始 example 清單。
-  - Jens Scheffler（jscheffl）看過後認為方向沒問題，建議直接併回主頁面。等一週沒有其他意見後，會把內容移到主頁面，並開始在專案中開 issue 執行。
+- [Examples Refurbish](https://cwiki.apache.org/confluence/display/AIRFLOW/Examples+Refurbish)：接續 dev list 上[整理 examples 的討論](https://lists.apache.org/thread/bygm4thwmbnsks6koks7ydp90s38vvj1)，先寫草稿頁給 Jens Scheffler（jscheffl）看過，12/13 併入主頁面。主要內容：給新手的 walk-through、依問題列出 example 的頁面、用 tags 依功能篩選，以及一份 Go、TypeScript、Java SDK 也能照著做的 example 清單。
 
 ---
 
@@ -78,6 +116,7 @@ Summary:
 - PR: 13 Merged
 - Code Review: 3
 - Issue: 開 4 個
+- RC Testing: 1
 - Security: 回報 1 個
 
 ### PR：FAB auth manager
@@ -159,6 +198,10 @@ Summary:
 - [#76529 Scheduler exits when handle_failure raises for a single task instance](https://github.com/apache/airflow/issues/76529)
 - [#76530 Execution API re-runs fail_fast handling after it fails during a task state update](https://github.com/apache/airflow/issues/76530)
 - [#77731 Go SDK: separate the examples from the e2e fixtures and rewrite them as a readable scenario](https://github.com/apache/airflow/issues/77731)：把現有的 Go SDK examples 原封不動移成 e2e fixtures，再依 Examples Refurbish 的規劃，重寫成一個完整情境、好讀的 examples。
+
+### RC Testing
+
+- [Apache Airflow 3.4.0 測試 - #75865](https://github.com/apache/airflow/issues/75865)：在 3.4.0rc2 上重現 #76190 的 scheduler crash loop，並確認 3.3.2 也有同樣的程式碼，不是 regression，不需要擋下 3.4.0。
 
 ---
 
