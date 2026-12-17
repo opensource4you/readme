@@ -28,6 +28,8 @@ By [蔡嘉平]（本社群的老大）：
 
 ## 快速入口
 
+* [加入源來適你](https://opensource4you.github.io/readme/)
+* [申請加入 GitHub 組織](https://github.com/opensource4you/readme/issues/new?template=join.yml)
 * [加入 Slack 頻道](https://opensource4you.tw/slack/join)
 * [Facebook 粉絲團](http://opensource4you.tw/readme/facebook)
 * [Google 行事曆訂閱](http://opensource4you.tw/readme/calendar)

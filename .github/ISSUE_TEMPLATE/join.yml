@@ -1,0 +1,18 @@
+name: 申請加入 GitHub 組織
+description: 用想加入的 GitHub 帳號開這張 issue，管理員確認後會寄 opensource4you 組織的邀請給你。
+title: 申請加入 GitHub 組織
+body:
+  - type: markdown
+    attributes:
+      value: |
+        邀請會寄給開這張 issue 的帳號。這張 issue 是公開的，不需要填 email 或真實姓名。
+
+        邀請 7 天內有效，請到 https://github.com/orgs/opensource4you/invitation 接受。過期或沒收到，在這張 issue 留言就好。
+  - type: input
+    id: slack-name
+    attributes:
+      label: Slack 顯示名稱（選填）
+  - type: textarea
+    id: interests
+    attributes:
+      label: 想參與的專案（選填）
