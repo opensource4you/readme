@@ -7,7 +7,7 @@
 
 ## Highlights
 
-- **Found 10 Ray Data problems myself and opened a PR for each over two months; 5 are merged** ([merged PRs](https://github.com/ray-project/ray/pulls?q=is%3Apr+author%3Arayo5o+is%3Amerged)). This month [#68072](https://github.com/ray-project/ray/pull/68072), [#67266](https://github.com/ray-project/ray/pull/67266), [#67192](https://github.com/ray-project/ray/pull/67192) and [#67283](https://github.com/ray-project/ray/pull/67283) merged. The root cause behind [#68089](https://github.com/ray-project/ray/issues/68089) is also fixed in pandas ([pandas-dev/pandas#72655](https://github.com/pandas-dev/pandas/pull/72655), in 3.1.3).
+- **4 of my fix PRs merged this month**: shuffle and join on native tensor columns with pyarrow 25+ ([#68072](https://github.com/ray-project/ray/pull/68072)), unifying fixed-shape and variable-shaped tensor arrays ([#67266](https://github.com/ray-project/ray/pull/67266)), a redundant block copy for NumPy batches ([#67192](https://github.com/ray-project/ray/pull/67192)) and converting multi-chunk tensor columns to pandas ([#67283](https://github.com/ray-project/ray/pull/67283)). The root cause behind [#68089](https://github.com/ray-project/ray/issues/68089) is also fixed in pandas ([pandas-dev/pandas#72655](https://github.com/pandas-dev/pandas/pull/72655), in 3.1.3).
 - **Five failures on default settings, each with a fix PR opened this month**: `groupby` after the new default disk shuffle silently splits a key into two groups when blocks disagree on int vs float ([#68983](https://github.com/ray-project/ray/pull/68983)); `iter_torch_batches()` fails with only `ray[data]` installed, on every release since 2.51.0 ([#68854](https://github.com/ray-project/ray/pull/68854)); reading a list of local files fails without aiohttp ([#69031](https://github.com/ray-project/ray/pull/69031)); `union` with `from_pandas` breaks `sort` and `iter_batches` ([#68775](https://github.com/ray-project/ray/pull/68775)); `write_json` fails on date columns with pandas 3 ([#68619](https://github.com/ray-project/ray/pull/68619)).
 - **Reviewed 40 Ray Data PRs; in 20 of them the author changed the code, tests or description because of my review**, each checked against its merge base. For example: [#68613](https://github.com/ray-project/ray/pull/68613) made the whole shuffle job fail when a worker was killed mid-write (3 of 3 runs), now fixed; [#66402](https://github.com/ray-project/ray/pull/66402), a security fix, made a normal multi-file Parquet read crash the driver, fixed the same day; [#68754](https://github.com/ray-project/ray/pull/68754) now uses my test and cites my measurements (about a third faster at 4 CPUs).
 
@@ -44,22 +44,6 @@
 #### [#68619](https://github.com/ray-project/ray/pull/68619) [Data] Fix write_json on Arrow-backed date columns with pandas 3 (open)
 - Fixes my issue [#68089](https://github.com/ray-project/ray/issues/68089) from the October report: with pandas 3, `write_json` fails on any date column. Date columns are now written as epoch integers before pandas sees them.
 - Across 660 write cases, pandas 3 output now matches pandas 2. Needed for pandas 3.0 through 3.1.2, since the root cause is fixed upstream in 3.1.3.
-
-#### [#68072](https://github.com/ray-project/ray/pull/68072) [Data] Fix shuffle and join on native tensor columns with pyarrow 25+ (merged)
-- Continued from the October report. Merged on 2026-11-18.
-- Confirmed a reviewer's report that the Top-N path fails the same way from pyarrow 25 on, and moved it to the same fix with a test.
-
-#### [#67266](https://github.com/ray-project/ray/pull/67266) [Data] Fix unifying a fixed-shape tensor array with a lower-ndim variable-shaped one (merged)
-- Continued from the October report. Merged on 2026-11-19.
-- Also covers null rows and all-null or empty arrays, which review pointed out. Fixes [#67265](https://github.com/ray-project/ray/issues/67265).
-
-#### [#67192](https://github.com/ray-project/ray/pull/67192) [Data] Skip the redundant block copy for NumPy batches with `zero_copy_batch=False` (merged)
-- Continued from the October report. Merged on 2026-11-25.
-- Moved the NumPy check out of `Batcher` into a generic `skip_copy` callable after the maintainer called it a leaky abstraction ([reply](https://github.com/ray-project/ray/pull/67192#discussion_r4623775480)).
-
-#### [#67283](https://github.com/ray-project/ray/pull/67283) [Data] Join dense chunks once when converting multi-chunk tensor columns to pandas (merged)
-- Continued from the October report. Merged on 2026-11-25.
-- Re-checked it on current master before the stale bot would have closed it ([comment](https://github.com/ray-project/ray/pull/67283#issuecomment-7092901640)).
 
 ## Opened issues
 
