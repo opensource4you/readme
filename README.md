@@ -63,7 +63,7 @@ By [蔡嘉平]（本社群的老大）：
 | --- | --- | --- | --- | --- |
 | [Apache Kafka](https://github.com/apache/kafka) | Java / Scala / Python | [apache-kafka] | [蔡嘉平]★ | |
 | [Apache YuniKorn](https://github.com/apache/yunikorn-core) | Golang | [apache-yunikorn] | [陳昱霖]★、[蔡嘉平]、[黃廷堯]★ | [yunikorn.md](./mentor-projects-information/yunikorn.md) |
-| [Apache Airflow](https://github.com/apache/airflow) | Python / TypeScript | [apache-airflow] | [劉哲佑]★、[李唯]★ | |
+| [Apache Airflow](https://github.com/apache/airflow) | Python / TypeScript | [apache-airflow] | [劉哲佑]★、[李唯]★ | [apache-airflow/](./mentor-projects-information/apache-airflow/) |
 | [Apache Ozone](https://github.com/apache/ozone) | Java | [apache-ozone] | [李仲恩]★、[李緒成] | |
 | [Apache DataFusion](https://github.com/apache/datafusion) | Rust | [apache-datafusion] | [Jay Zhan]★ | |
 | [Apache DataFusion Comet](https://github.com/apache/datafusion-comet) | Rust / Scala | [apache-comet]（Private） | [Sean]★ | |
@@ -154,6 +154,7 @@ By [蔡嘉平]（本社群的老大）：
 
 ### Apache Airflow
 
+* [Apache Airflow 中文社群與貢獻知識庫](./mentor-projects-information/apache-airflow/README.md)：從中文會議記錄與 Slack 討論整理的貢獻指南 - 劉哲佑
 * [從 0 成為 Apache Airflow Committer](https://blog.zhu424.dev/zh-tw/open-source-contribution/becoming-an-apache-airflow-committer-from-0/) - 劉哲佑
 * [開源之旅 - Apache Airflow Committer](https://guan404ming.com/blog/0) - 邱冠銘
 * [成為 Airflow PMC Member "I'm the PMC." "Not yet."](https://blog.wei-lee.me/posts/tech/2025/10/becoming-an-airflow-pmc-member/) - 李唯
