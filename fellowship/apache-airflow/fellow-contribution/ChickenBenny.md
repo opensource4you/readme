@@ -1,16 +1,16 @@
-# Apache Airflow 開源貢獻紀錄 by ChickenBenny（2026-10 ～ 2026-12-15）
+# Apache Airflow 開源貢獻紀錄 by ChickenBenny（2026-10 ～ 2026-12-18）
 
 - GitHub：[@ChickenBenny](https://github.com/ChickenBenny)
 - Slack：https://opensource4you.slack.com/team/U0C8ATNHW69
 - 專案：[apache/airflow](https://github.com/apache/airflow)
-- 日期：2026 年 10 月 16 日 ～ 2026 年 12 月 15 日
+- 日期：2026 年 10 月 16 日 ～ 2026 年 12 月 18 日
 
 ## 總覽
 
-- PR: 21 Merged（[清單](https://github.com/apache/airflow/pulls?q=is%3Apr+author%3AChickenBenny+is%3Amerged)）+ 4 Open
+- PR: 23 Merged（[清單](https://github.com/apache/airflow/pulls?q=is%3Apr+author%3AChickenBenny+is%3Amerged)）+ 2 Open
   - 其中 7 個被加上 `backport-to-v3-4-test`，回補到 3.4 系列
-- Code Review: 11 個他人的 PR（[清單](https://github.com/apache/airflow/pulls?q=is%3Apr+reviewed-by%3AChickenBenny+-author%3AChickenBenny)）
-- Issue: 開 8 個（3 個已由自己的 PR 修掉，[清單](https://github.com/apache/airflow/issues?q=is%3Aissue+author%3AChickenBenny)）
+- Code Review: 16 個他人的 PR（[清單](https://github.com/apache/airflow/pulls?q=is%3Apr+reviewed-by%3AChickenBenny+-author%3AChickenBenny)）
+- Issue: 開 14 個（3 個已由自己的 PR 修掉；6 個是 example 重整的規劃，[清單](https://github.com/apache/airflow/issues?q=is%3Aissue+author%3AChickenBenny)）
 - RC Testing: 2（3.4.0rc2、3.4.1rc1）
 - Security: 回報 1 個安全性問題給 Airflow security team，已分配 CVE（尚未公開，待修正釋出、advisory 發布後補上）
 
@@ -18,7 +18,7 @@
 | --- | ---: | ---: |
 | Task SDK / language SDK（`execution_timeout`、coordinator、Go SDK） | 8 | 1 |
 | FAB auth manager / API server（權限、登入、public user、event loop） | 10 | 0 |
-| Keycloak auth manager（登入、登出的錯誤處理） | 0 | 2 |
+| Keycloak auth manager（登入、登出的錯誤處理） | 2 | 0 |
 | Scheduler / Execution API（fail_fast） | 1 | 0 |
 | Dev tools / Docker image | 2 | 0 |
 | 文件（反向代理設定） | 0 | 1 |
@@ -26,18 +26,19 @@
 ### 貢獻主軸
 
 1. **讓 language SDK（Go / TypeScript / Java）的 task 也遵守 `execution_timeout`**：原本只有 Python task 會被 timeout 停掉。從 supervisor 端強制執行開始，接著處理 Python 與 SDK 兩邊時間來源不一致、worker 預設值沒套用、Go runtime 收到 timeout 不會停等問題，前後 4 個 PR（[#74869](https://github.com/apache/airflow/pull/74869) → [#75387](https://github.com/apache/airflow/pull/75387) → [#76359](https://github.com/apache/airflow/pull/76359) → [#77489](https://github.com/apache/airflow/pull/77489)），後續 [#78629](https://github.com/apache/airflow/pull/78629) 審查中。
-2. **FAB auth manager 在 Airflow 3 API server 上的正確性與安全性**：API 回錯的狀態碼、未登入使用者看不到 Dag、登入 rate limit 沒套用到 API、同步查詢卡住 event loop 等問題，FAB 相關的 PR 都由 FAB maintainer vincbeck 審查。
-3. **推動 example Dags 重整**：在 dev list 上參與[整理 examples 的討論](https://lists.apache.org/thread/bygm4thwmbnsks6koks7ydp90s38vvj1)，先寫 ADR 提案把 example Dags 改成依「使用者遇到的問題」組織（[#78116](https://github.com/apache/airflow/pull/78116)），再依 review 意見把內容併入 Airflow wiki 的 [Examples Refurbish](https://cwiki.apache.org/confluence/display/AIRFLOW/Examples+Refurbish) 主頁面，也開 issue 規劃把 Go SDK 的 examples 與 e2e fixtures 分開（[#77731](https://github.com/apache/airflow/issues/77731)）。
+2. **FAB auth manager 在 Airflow 3 API server 上的正確性與安全性**：API 回錯的狀態碼、未登入使用者看不到 Dag、登入 rate limit 沒套用到 API、同步查詢卡住 event loop 等問題，FAB 相關的 PR 都由 FAB maintainer vincbeck 審查。12 月延伸到 Keycloak auth manager，修正 Keycloak 故障或拒絕登入時 API server 回 500 的問題（[#78633](https://github.com/apache/airflow/pull/78633)、[#78708](https://github.com/apache/airflow/pull/78708)）。
+3. **推動 example Dags 重整**：在 dev list 上參與[整理 examples 的討論](https://lists.apache.org/thread/bygm4thwmbnsks6koks7ydp90s38vvj1)，先寫 ADR 提案把 example Dags 改成依「使用者遇到的問題」組織（[#78116](https://github.com/apache/airflow/pull/78116)），再依 review 意見把內容併入 Airflow wiki 的 [Examples Refurbish](https://cwiki.apache.org/confluence/display/AIRFLOW/Examples+Refurbish) 主頁面，接著開了 walk-through 的追蹤 issue（[#79138](https://github.com/apache/airflow/issues/79138)）和 5 個新 example 的 issue，並從第一個 Readings ingest 開始實作；也開 issue 規劃把 Go SDK 的 examples 與 e2e fixtures 分開（[#77731](https://github.com/apache/airflow/issues/77731)）。
 
 [#77673](https://github.com/apache/airflow/pull/77673)、[#78278](https://github.com/apache/airflow/pull/78278) 附上修改前後的實測數據。
 
 ---
 
-## Month: December 2026（12/01 ～ 12/15）
+## Month: December 2026（12/01 ～ 12/18）
 
 Summary:
-- PR: 4 Merged、4 Open
-- Code Review: 8
+- PR: 6 Merged、2 Open
+- Code Review: 13
+- Issue: 開 6 個
 - RC Testing: 1
 
 ### PR
@@ -62,21 +63,22 @@ Summary:
   - 解法：timeout 時 cancel task 的 `ctx`，並提供 `sdk.TaskTimeout` 讓 task 分辨是 timeout 還是 shutdown。
   - Review：uranusjr、jason810496 審查，由 jason810496 合併。
 
-- [Stop recommending FORWARDED_ALLOW_IPS="*" behind a proxy - #78042](https://github.com/apache/airflow/pull/78042)：Helm chart / 文件｜`安全強化`（Open）<br>
-  - 文件和 Helm chart 範例建議在「受信任的環境」把 `FORWARDED_ALLOW_IPS` 設成 `"*"`，但搭配文件裡的 nginx ingress 設定，任何 client 都能自己決定 API server 看到的 IP，也就能繞過 #77931 的依 IP rate limit。改成只列出 proxy 的位址範圍，並說明 `*` 的風險。
-
-- [Let stub tasks use the worker's default execution_timeout - #78629](https://github.com/apache/airflow/pull/78629)：Task SDK / Dag processing｜`Bug 修正` `文件`（Open，+123 / −0）<br>
-  - 問題／影響：沒設 `execution_timeout` 的 stub task 會一直用 Dag processor 的預設值，而不是 worker 的；明確設成 `None` 也關不掉 timeout，因為 `None` 在序列化時會被丟掉。
-  - 解法：`client_defaults` 不再帶 `execution_timeout`；stub 只在有設定時才存值，明確設 `None` 時存成 `0`，代表沒有 timeout。mapped stub 也一樣。
-
-- [Return 503 from Keycloak login and logout when Keycloak is down - #78633](https://github.com/apache/airflow/pull/78633)：Keycloak｜`Bug 修正`（Open，+79 / −30）<br>
+- [Return 503 from Keycloak login and logout when Keycloak is down - #78633](https://github.com/apache/airflow/pull/78633)：Keycloak｜`Bug 修正`（12/15 合併，+79 / −30）<br>
   - 問題／影響：Keycloak 連不上或回 5xx 時，`/auth/login` 和 `/auth/logout` 會回 500。
   - 解法：改回 503「Keycloak is unavailable」，與 `/auth/login/cli`、`/auth/login_callback` 一致；登出時只有需要把 `id_token` 送給 Keycloak 才會連線。
-  - Review：vincbeck 已 Approve。
+  - Review：vincbeck 審查並合併。
 
-- [Return 403 for every refused Keycloak password login - #78708](https://github.com/apache/airflow/pull/78708)：Keycloak｜`Bug 修正`（Open，+58 / −25）<br>
+- [Return 403 for every refused Keycloak password login - #78708](https://github.com/apache/airflow/pull/78708)：Keycloak｜`Bug 修正`（12/16 合併，+140 / −44，5 個檔案）<br>
   - 問題／影響：`/auth/token` 和 `/auth/token/cli` 只處理 Keycloak 的 401。帳號停用、帳號有待完成的動作、client 沒開 Direct Access Grants 時，Keycloak 回的是 400，API server 就變成 500。
-  - 解法：Keycloak 拒絕登入時一律回 403，並在 log 記下回應碼和 OAuth error。在 Keycloak 26.3.0 和 23.0.6 上驗證過。
+  - 解法：Keycloak 拒絕登入時一律回 403，並在 log 記下回應碼、OAuth error 和說明；client、realm 或 server URL 設定錯誤時記成 error，其他記成 warning。Keycloak 回 408、429 時改回 503，避免 rate limit 看起來像密碼錯誤。在 Keycloak 26.3.0 和 23.0.6 上驗證過。
+  - Review：vincbeck 審查並合併。
+
+- [Stop recommending FORWARDED_ALLOW_IPS="*" behind a proxy - #78042](https://github.com/apache/airflow/pull/78042)：Helm chart / 文件｜`安全強化`（Open，+16 / −5）<br>
+  - 文件和 Helm chart 範例建議在「受信任的環境」把 `FORWARDED_ALLOW_IPS` 設成 `"*"`，但搭配文件裡的 nginx ingress 設定，任何 client 都能自己決定 API server 看到的 IP，也就能繞過 #77931 的依 IP rate limit。改成只列出 proxy 的位址範圍，並說明 `*` 的風險。
+
+- [Let stub tasks use the worker's default execution_timeout - #78629](https://github.com/apache/airflow/pull/78629)：Task SDK / Dag processing｜`Bug 修正` `文件`（Open，+124 / −6）<br>
+  - 問題／影響：沒設 `execution_timeout` 的 stub task 會一直用 Dag processor 的預設值，而不是 worker 的；明確設成 `None` 也關不掉 timeout，因為 `None` 在序列化時會被丟掉。
+  - 解法：`client_defaults` 不再帶 `execution_timeout`；stub 只在有設定時才存值，明確設 `None` 時存成 `0`，代表沒有 timeout。mapped stub 也一樣。
 
 ### PR（已關閉，內容移到 wiki）
 
@@ -89,7 +91,7 @@ Summary:
   - 指出要求的 Dag 本身也是 stale 時，權限檢查會被跳過並回傳完整原始碼，指定舊的 `version_number` 時也一樣。在本地重現後，建議參考 #74576 的做法並為兩種情況補測試。
 - [Return 422 for SQLite integer overflow in API requests - #78092](https://github.com/apache/airflow/pull/78092)（HankyStyle，Open）<br>
   - 用 PostgreSQL 實測，指出 `requires_access_backfill` 也有同樣的 integer overflow 問題。另外指出 `_UniqueConstraintErrorHandler` 遇到不處理的例外時會讓 Starlette 沒有回應，建議在 base class 一併改成 re-raise。
-- [Delete a user's database sessions however large the session table is - #78269](https://github.com/apache/airflow/pull/78269)（potiuk，Open）<br>
+- [Delete a user's database sessions however large the session table is - #78269](https://github.com/apache/airflow/pull/78269)（potiuk，已合併）<br>
   - 建議先 commit 新密碼再清 session：密碼變更生效後舊 session 就會失效，不用等整張表掃完，也可以省掉第二次掃描。
 - [TS SDK: Accept named cron lists and croniter aliases - #78444](https://github.com/apache/airflow/pull/78444)（guan404ming，已合併）<br>
   - 對照 Python 和 Go SDK，指出還缺 croniter 的 `R` 隨機值，以及大小寫不同的 alias（例如 `@Daily`）。
@@ -99,6 +101,21 @@ Summary:
   - 確認 core 只把這兩個欄位當字串比對、不會 import，並 Approve。
 - [TS SDK: Keep the supervisor error detail in client errors - #78698](https://github.com/apache/airflow/pull/78698)（guan404ming，Open）：Approve。
 - [Return NotImplemented from SerializedBaseDeadlineReference.\_\_eq\_\_ - #79016](https://github.com/apache/airflow/pull/79016)（itzzdev09，Open）：確認與 SDK 的 `BaseDeadlineReference` 行為一致，並 Approve。
+- [Stop Dag processors failing on a team change another one made first - #77963](https://github.com/apache/airflow/pull/77963)（xchwan，Open）<br>
+  - 指出 bundle 在同一次 sync 裡也有變動時，MySQL 上仍會 deadlock。用 3 個 Dag processor 在 MySQL 8.0 實測，60 輪中有 33 輪出現 error 1213（Postgres 沒問題）；建議載入 bundle 時先用 `with_row_locks` 鎖住，並驗證過在兩種資料庫上都能通過。
+- [Serve the UI when a page load can't resolve the user - #79256](https://github.com/apache/airflow/pull/79256)（amoghrajesh，Open）<br>
+  - 指出帶 cookie 時 `JWTRefreshMiddleware` 已經記過同一個錯誤的 traceback，建議不要重複記；另外建議把 "Invalid JWT token" 抽成共用常數，因為前端和 Keycloak middleware 也比對同一個字串，改了一處 redirect 就會壞掉。
+- [Fix Go SDK connection URI for types containing underscores - #79066](https://github.com/apache/airflow/pull/79066)（henry3260，Open）<br>
+  - 建議加一行註解說明 RFC 3986 不允許 URI scheme 有 `_`，不然 `_` 換成 `-` 看起來很隨意。
+- [Stop a retried state update from killing a resumed deferred task - #77335](https://github.com/apache/airflow/pull/77335)（Andrushika，Open）<br>
+  - 發現另一個 PR 修的是同一個問題，比較兩者後，列出這個 PR 做得比較好的三點（`pid` 必填、不改動 supervisor schema、409 回應共用 helper），並確認修改正確。
+- [Reject a trigger rule that a fail_fast Dag ignores in the Go SDK - #78904](https://github.com/apache/airflow/pull/78904)（henry3260，Open）<br>
+  - 建議把這個檢查也加到 server 端的 `DagSerialization.validate_serialized_dag`，讓 TypeScript、Java 和之後的 SDK 不用各自實作一份。
+
+### Issue
+
+- [#79138 Examples refurbish: walk-through examples](https://github.com/apache/airflow/issues/79138)：追蹤 wiki 上給新手的 walk-through，依閱讀順序列出每一步要新增的 example 和概念。
+- 依 walk-through 開了 5 個新 example 的 issue，每個只介紹一個新概念：[#79140 Readings ingest](https://github.com/apache/airflow/issues/79140)（schedule）、[#79143 Readings retry](https://github.com/apache/airflow/issues/79143)（retries）、[#79144 Readings stored](https://github.com/apache/airflow/issues/79144)（更新 asset）、[#79145 Readings landed](https://github.com/apache/airflow/issues/79145)（依 asset 排程）、[#79147 City reports](https://github.com/apache/airflow/issues/79147)（dynamic task mapping）。目前從 Readings ingest 開始實作。
 
 ### RC Testing
 
