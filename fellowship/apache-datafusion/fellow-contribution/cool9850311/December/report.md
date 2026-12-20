@@ -2,7 +2,7 @@
 
 **Period:** 2026-10-18 – 2026-12-20
 **GitHub:** [@cool9850311](https://github.com/cool9850311)
-**Area:** Query correctness (optimizer rules, joins, window functions, aggregates, type coercion)
+**Area:** Datafusion
 
 ## Summary
 
