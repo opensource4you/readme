@@ -112,7 +112,7 @@
 
 ## PR（review 中）
 
-- [YUNIKORN-3610 Inherit the child template again on config reload (#1240)](https://github.com/apache/yunikorn-core/pull/1240)：`Bug 修正`（12/2 已 merge，算在 12 月）
+- [YUNIKORN-3610 Inherit the child template again on config reload (#1240)](https://github.com/apache/yunikorn-core/pull/1240)：`Bug 修正`（12/2 由 [commit](https://github.com/apache/yunikorn-core/commit/db7991772d71f2ccd53f597dca160dfd5410a931) 修正並關閉 PR；PR 本身未 merge，算在 12 月）
   - 沒有自己 child template 的 parent queue，只有在建立時會繼承上層的 template。config reload 時 `ApplyConf()` 會用它自己設定裡的 template（nil）蓋掉，之後在底下建立的 dynamic leaf queue 就沒有任何 limit，直到 scheduler 重啟
   - review 時 reviewer 指出，只看 queue 物件分不出 template 是繼承來的還是自己設定的 → 把繼承移進 `ApplyConf()`，跟套用設定一起做，不再依賴呼叫順序
 
