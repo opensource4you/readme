@@ -22,11 +22,11 @@ YuniKorn 的 PR 是由 committer 壓成一個 commit 推上去再關掉，GitHub
 
 我把 Reserve 移到 `UpdateAllocation` 裡，接在 `AssumePod` 後面。core 的排程迴圈會等這個呼叫結束，下一個 pod 進來時 device 已經標成佔用，kube-scheduler 也是這個順序。同樣的情境再跑 20 次，兩個 pod 每次都拿到不同的 device。
 
-移過去之後，多了幾種要收尾的情況。pod 在 bind 之前被刪掉，先前的 Reserve 要撤銷。Reserve 自己失敗時要退回 allocation，但不能把 task 改回 Scheduling，因為它可能已經結束了。
+Reserve 提早了，沒用到的也要記得還。pod 在 bind 之前被刪掉，就撤銷先前的 Reserve。Reserve 自己失敗時會退回 allocation，但不去動 task 的狀態，因為它可能已經結束了。
 
-有一種情況這次沒處理到。gang scheduling 裡，正式的 pod 如果沒有放在 placeholder 原本的 node 上，core 會在排程迴圈外才確認，還是可能撞到。這個另外記在 [YUNIKORN-3632](https://issues.apache.org/jira/browse/YUNIKORN-3632)。
+gang scheduling 還有一種情況沒處理到。正式的 pod 如果沒有放在 placeholder 原本的 node 上，core 會在排程迴圈外才確認，還是可能撞到，另外記在 [YUNIKORN-3632](https://issues.apache.org/jira/browse/YUNIKORN-3632)。
 
-這個 PR 補了單元測試，`make test_all` 有過。e2e 我沒有在本機跑，CI 的檢查有過。
+這個 PR 補了單元測試，`make test_all` 有過。e2e 只有 CI 跑，有過。
 
 ## 其他 merge 的 PR
 
@@ -58,15 +58,15 @@ Manikandan 想知道 [#1159](https://github.com/apache/yunikorn-k8shim/pull/1159
 
 看這段的時候發現 master 上也有類似的空隙，另外開了 [YUNIKORN-3674](https://issues.apache.org/jira/browse/YUNIKORN-3674)。
 
-## 這個月開的 JIRA
+## 其他開的 JIRA
 
-8 張目前都還是 Open。
+這個月開的 8 張都還是 Open，上面沒提到的有這幾張：
 
-- [YUNIKORN-3629](https://issues.apache.org/jira/browse/YUNIKORN-3629)、[3631](https://issues.apache.org/jira/browse/YUNIKORN-3631)、[3632](https://issues.apache.org/jira/browse/YUNIKORN-3632)：DRA 遇到 DaemonSet 或 gang scheduling 時的問題。前兩張在 claim 放得進該 node 的情況下，#1175 會一起修掉
+- [YUNIKORN-3629](https://issues.apache.org/jira/browse/YUNIKORN-3629)：DaemonSet 的 pod 要用 DRA claim 時，會一直分配又退回
+- [YUNIKORN-3631](https://issues.apache.org/jira/browse/YUNIKORN-3631)：gang scheduling 裡要用 DRA claim 的 pod，沒辦法在同一個 node 上換掉 placeholder。這張和 3629 在 claim 放得進該 node 時，#1175 會一起修掉
 - [YUNIKORN-3630](https://issues.apache.org/jira/browse/YUNIKORN-3630)：bind 失敗時，已經 Completed 的 task 可能被改回 Scheduling
 - [YUNIKORN-3651](https://issues.apache.org/jira/browse/YUNIKORN-3651)：用 extended resource 的寫法要 DRA device 的 pod 會一直 pending
-- [YUNIKORN-3674](https://issues.apache.org/jira/browse/YUNIKORN-3674)：node 註冊途中刪掉的 pod 會被加回 cache
-- [YUNIKORN-3626](https://issues.apache.org/jira/browse/YUNIKORN-3626)、[3627](https://issues.apache.org/jira/browse/YUNIKORN-3627)：lock 拿的範圍太大，已經分別由 Logan 和 Hungchih 接手
+- [YUNIKORN-3626](https://issues.apache.org/jira/browse/YUNIKORN-3626)：PreFilter 和 Filter 執行時一直拿著 context 和 cache 的 read lock，Logan 已經接手
 
 ## AI 工具
 
