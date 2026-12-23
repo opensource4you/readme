@@ -6,8 +6,6 @@
 - Slack：https://opensource4you.slack.com/team/U09LPP99D33
 - 日期：2026 年 11 月 1 日 ~ 2026 年 11 月 30 日
 
-我在 Slack 看到廷堯提供了 DRA issue 的「中鍋飯」，所以從 11 月開始比較密集地貢獻。
-
 這個月在 k8shim merge 了 3 個 PR，修的都是 bind 失敗之後沒收乾淨的問題。k8shim 從 11 月 6 日的 [YUNIKORN-3392](https://issues.apache.org/jira/browse/YUNIKORN-3392) 開始用 K8s 的 plugin 綁 DRA device，這幾個 bug 是那時候帶進來的，1.10.0 沒有。
 
 三張 JIRA 都是我開的，PR 由廷堯和 Manikandan review。YuniKorn 的 committer 會把 PR 壓成一個 commit 自己推上去，所以 GitHub 上顯示 Closed，下面附的是實際進 master 的 commit。
