@@ -10,6 +10,8 @@
 
 三張 JIRA 都是我開的，PR 由廷堯和 Manikandan review。YuniKorn 的 committer 會把 PR 壓成一個 commit 自己推上去，所以 GitHub 上顯示 Closed，下面附的是實際進 master 的 commit。
 
+更早之前，7 月底也 merge 過一個 PR（[YUNIKORN-3329](https://issues.apache.org/jira/browse/YUNIKORN-3329)），擋掉 task group 資源是負數或加總後溢位的設定。
+
 ## bind 失敗後，pod 還佔著 node
 
 [YUNIKORN-3583](https://issues.apache.org/jira/browse/YUNIKORN-3583)，[#1145](https://github.com/apache/yunikorn-k8shim/pull/1145)，commit [0c2d80c](https://github.com/apache/yunikorn-k8shim/commit/0c2d80ca64df79633e6935b3978107d4ac83e67e)
@@ -56,4 +58,4 @@ volume 綁定失敗時有呼叫，但可能 deadlock。bind 的 goroutine 從頭
 
 ## AI 工具
 
-上面 3 個 PR 都用了 Claude Code 協助分析問題、寫 patch 和測試，PR 描述裡都有註明。
+11 月這 3 個 PR 都用了 Claude Code 協助分析問題、寫 patch 和測試，PR 描述裡都有註明。
