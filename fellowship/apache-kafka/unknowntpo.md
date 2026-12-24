@@ -3,6 +3,22 @@
 - GitHub：https://github.com/unknowntpo
 - Slack：https://opensource4you.slack.com/team/U05NXH9131U
 
+## 2026-12-01
+
+提名人 chia7712 · 本月加發 1 萬
+
+- [x] 關係人宣告：提名人與被提名者無親屬、僱傭、財務、業務合作或其他可能影響公正判斷之利害關係
+
+- 讓一個 KIP 不需要存在：Streams 的 restore buffer 會一直長大到 OOM，社群原本的解法是 KIP-1325，加一個新參數來限制 buffer，而且投票已經通過。他接手實作時先去查 buffer 到底什麼時候會長大，發現只有一種 standby task 會，而且這是 2.5.0 重構時弄丟的行為（[dev@ 討論](https://lists.apache.org/thread/q62cszw361b26wd80fw6cln5124rmnw8)）
+- 把弄丟的行為補回來，OOM 就自己消失了：不加參數、不改 public API，production code 只動一個檔案（[#23815](https://github.com/apache/kafka/pull/23815)，KAFKA-21276）。他用 60 萬筆資料重現，修正前每次都 OOM，修正後都正常。KIP-1325 因此撤回，使用者不用多學一個參數。修正也進了 4.4、4.3、4.2（[#24580](https://github.com/apache/kafka/pull/24580)、[#24686](https://github.com/apache/kafka/pull/24686)、[#24687](https://github.com/apache/kafka/pull/24687)）
+- Review 來回時不只改被指出的地方，還順著多找出兩個 bug：reassignment 完成時，被移除的 replica 可能被放進 ELR（[#23895](https://github.com/apache/kafka/pull/23895)，KAFKA-21266）；partition 0 正在 reassignment 時新增 partition，會拿到過多的 replica（[KAFKA-21489](https://issues.apache.org/jira/browse/KAFKA-21489)）
+- 提議把 socket buffer 的預設值交給 OS 決定，並附上量測：在 0.3 ms 的網路上，單一 consumer 的讀取速度約為原本的 2.3 倍（[#24314](https://github.com/apache/kafka/pull/24314)，KAFKA-21587，review 中）
+- 實作 KIP-1279 的 MIRROR_PID_RESET 時，找出兩個 KIP 沒寫到的情況並回頭和作者確認（[#24689](https://github.com/apache/kafka/pull/24689)，KAFKA-21502，review 中）
+
+### 加發 1 萬理由
+
+社群以為要靠 KIP 加新參數才能解決的 OOM，他追到根因是一個 regression，修正現有行為就解決了，KIP-1325 因此撤回（[#23815](https://github.com/apache/kafka/pull/23815)）
+
 ## 2026-11-01
 
 提名人 chia7712 · 建議等級 2 萬

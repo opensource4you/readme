@@ -3,6 +3,21 @@
 - GitHub：https://github.com/Parkerhiphop
 - Slack：https://opensource4you.slack.com/team/U0855NXK291
 
+## 2026-12-01
+
+提名人 chia7712 · 本月加發 1 萬
+
+- [x] 關係人宣告：提名人與被提名者無親屬、僱傭、財務、業務合作或其他可能影響公正判斷之利害關係
+
+- 處理 Kafka 讀取 record 的老路徑：`DefaultRecordBatch.iterator()` 會先把整個壓縮的 batch 解開、全部放進一個 list 才開始讀，既浪費記憶體，遇到損壞的 record count 也不夠穩健（[#24239](https://github.com/apache/kafka/pull/24239)，KAFKA-21510）
+- 用一個簡單的道理處理一個很大的改動：把 `iterator()` 拿掉，呼叫的地方一律換成本來就有的 `streamingIterator()`，用完就關。整個 patch 動了 66 個檔案，但幾乎都是同一種機械式的替換，reviewer 容易檢查，也避開了大幅重新設計的風險
+- 讓 cluster ID 不一致的問題查得到：KRaft 節點拒絕請求時，log 會寫出是哪個節點送的、兩邊的 cluster ID 各是什麼（[#24677](https://github.com/apache/kafka/pull/24677)，KAFKA-19022，review 中）
+- 把 Scala 的 SASL 測試改寫成 Java 時，自己找到並修掉測試裡的 race（[#22907](https://github.com/apache/kafka/pull/22907)，review 中）
+
+### 加發 1 萬理由
+
+把一條用了很多年的讀取路徑從整批解開改成逐筆讀取，用機械式的替換完成 66 個檔案的改動，效能和穩健性都變好，風險也壓得很低（[#24239](https://github.com/apache/kafka/pull/24239)）
+
 ## 2026-10-01
 
 提名人 chia7712 · 建議等級 2 萬
