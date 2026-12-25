@@ -2,7 +2,7 @@
 
 提名的前提只有一個：**你要在 Kafka repo 上夠活躍，或是有特殊貢獻。**
 
-格式和流程請看上一層的 [README](../README.md)，範例請看 [chia7712.md](./chia7712.md)。
+格式和流程請看上一層的 [README](../README.md)，範例請看 [unknowntpo.md](./unknowntpo.md)。
 
 ## 夠活躍
 
