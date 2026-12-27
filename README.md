@@ -1,8 +1,15 @@
 # 源來適你資訊彙整
 
 - [簡介](#簡介)
-- [快速入口](#快速入口)
+- [加入源來適你](https://opensource4you.github.io/readme/)
+- [申請加入 GitHub 組織](https://github.com/opensource4you/readme/issues/new?template=join.yml)
+- [加入 Slack 頻道](https://opensource4you.tw/slack/join)
+- [Facebook 粉絲團](http://opensource4you.tw/readme/facebook)
+- [Google 行事曆訂閱](http://opensource4you.tw/readme/calendar)
 - [Fellowship（AI 開源新勢力）](#fellowshipai-開源新勢力)
+- [校園開課](./campus-courses)
+- [雲端實驗（burn-money）](./burn-money)
+- [贊助與核銷](./sponsor)
 - [比較熱鬧的專案](#比較熱鬧的專案)
 - [活動](#活動)
 - [各界的贊聲](#各界的贊聲)
@@ -25,17 +32,6 @@ By [蔡嘉平]（本社群的老大）：
 * [參與開源社群應有的心態](./articles/mindset-community-etiquette/README.md)
 * [使用 AI 工具時如何維持貢獻品質](./articles/mindset-ai-assisted-contribution/README.md)
 * [開源貢獻新手指南](https://chishengliu.com/zh-tw/series/%E9%96%8B%E6%BA%90%E8%B2%A2%E7%8D%BB%E6%96%B0%E6%89%8B%E6%8C%87%E5%8D%97/)
-
-## 快速入口
-
-* [加入源來適你](https://opensource4you.github.io/readme/)
-* [申請加入 GitHub 組織](https://github.com/opensource4you/readme/issues/new?template=join.yml)
-* [加入 Slack 頻道](https://opensource4you.tw/slack/join)
-* [Facebook 粉絲團](http://opensource4you.tw/readme/facebook)
-* [Google 行事曆訂閱](http://opensource4you.tw/readme/calendar)
-* [校園開課](./campus-courses)
-* [雲端實驗成果](./burn-money)
-* [贊助與核銷](./sponsor)
 
 ## Fellowship（AI 開源新勢力）
 
