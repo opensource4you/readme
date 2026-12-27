@@ -72,6 +72,7 @@ By [蔡嘉平]（本社群的老大）：
 | [KubeRay](https://github.com/ray-project/kuberay) | Golang | [kuberay-private]（Private） | [葉乃瑞]、[萬駿澔]、[吳哲御]★ | [kuberay.md](./mentor-projects-information/kuberay.md) |
 | [Ray](https://github.com/ray-project/ray) | Python / C++ | [kuberay-private]（Private） | [林宥呈]、[劉奇聖]、[Rueian]、[陳鼎心]★ | [kuberay.md](./mentor-projects-information/kuberay.md) |
 | [Kubernetes](https://github.com/kubernetes/kubernetes) / [Kubespray](https://github.com/kubernetes-sigs/kubespray) | Golang / Ansible / Python | [cncf-kubernetes]（Private） | [邱譯]★、[楊承昊（梯口）] | |
+| [vLLM](https://github.com/vllm-project/vllm) | Python / Rust | [Discord][vllm-discord] | [TJian]★ | |
 | [SGLang](https://github.com/sgl-project/sglang) | Python / CUDA | [sglang] | [Cheng Jacky] | |
 | [commitizen-tools](https://github.com/commitizen-tools) | Python | [commitizen] | [李唯]、[熊大] | |
 
@@ -80,6 +81,7 @@ By [蔡嘉平]（本社群的老大）：
 * Apache DataFusion Comet：Private，請先表達貢獻意願後會收到入群邀請。
 * KubeRay & Ray：Private，請聯絡 [葉乃瑞]、[萬駿澔]、[吳哲御]、[陳鼎心] 其中之一加入。
 * Kubernetes & Kubespray：Private，請在 [Kubernetes Slack](https://slack.k8s.io) 開好帳號後，將 Profile 連結私訊給 mentor，由 mentor 拉進頻道。Mentor 主要維護 Kubernetes 的子專案 Kubespray，不過頻道內都可以討論 Kubernetes 貢獻（程式碼到非程式碼都有），對開源有興趣的都可以加入。
+* vLLM：討論在 Discord，不在這個 Slack，請從表格裡的連結加入。
 * commitizen-tools：新人必讀 <https://commitizen-tools.github.io/commitizen/contributing/>。主要是維護 <https://github.com/commitizen-tools/commitizen>，這裡的 PR、issues 相對有人在看。其他 commitizen-tools 底下的專案也很重要，但通常貢獻比較少，我們的關注也稍微低。如果想要貢獻其他的專案，可以先在 [commitizen] 頻道提出。
 * Apache Airflow Meme Bot：[李唯]
 
@@ -324,6 +326,7 @@ By [蔡嘉平]（本社群的老大）：
 [邱譯]: https://opensource4you.slack.com/team/U05PQPN19JQ
 [Cheng Jacky]: https://opensource4you.slack.com/team/U0BNBF4PYB0
 [Sean]: https://opensource4you.slack.com/team/U050KQWFKRU
+[TJian]: https://github.com/tjtanaa
 [sglang]: https://opensource4you.slack.com/archives/C0BR07SG5CY
 [apache-kafka]: https://opensource4you.slack.com/archives/C06MSQ9V4F3
 [apache-comet]: https://opensource4you.slack.com/archives/C0C2BRAFW02
@@ -336,6 +339,7 @@ By [蔡嘉平]（本社群的老大）：
 [apache-ozone]: https://opensource4you.slack.com/archives/C07PLV9QNLF
 [apache-mahout]: https://opensource4you.slack.com/archives/C09U7TR1Z9D
 [flyte]: https://opensource4you.slack.com/archives/C0BDT2B04D9
+[vllm-discord]: https://discord.gg/6RkxUrnCs5
 [100-days-of-gpu-challenge]: https://opensource4you.slack.com/archives/C090S0GMF45
 [Ryan Fu]: https://opensource4you.slack.com/team/U07B0472V3N
 [博安]: https://opensource4you.slack.com/team/U059FMA0AMD
