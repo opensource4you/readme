@@ -34,6 +34,7 @@ By [蔡嘉平]（本社群的老大）：
 * [Facebook 粉絲團](http://opensource4you.tw/readme/facebook)
 * [Google 行事曆訂閱](http://opensource4you.tw/readme/calendar)
 * [校園開課](./campus-courses)
+* [雲端實驗成果](./burn-money)
 * [贊助與核銷](./sponsor)
 
 ## Fellowship（AI 開源新勢力）
