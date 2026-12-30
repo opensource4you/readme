@@ -248,6 +248,7 @@ By [蔡嘉平]（本社群的老大）：
 * [My Journey with Raspberry Pi WebRTC](./slides/My%20Journey%20with%20Raspberry%20Pi%20WebRTC.pdf)
 * [File Streaming - Streamsend Uploader & Downloader](./slides/File%20Streaming%20-%20Streamsend%20Uploader%20%26%20Downloader.pdf)
 * [AutoMQ challenges on S3](./slides/automq_challenges_on_s3.pdf)
+* [AIP-131：在 pytest 裡真的跑一個 Airflow task（提案中）](./slides/aip-131-testing-api.pdf)
 
 ### 科技散文
 
