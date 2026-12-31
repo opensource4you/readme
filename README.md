@@ -65,7 +65,7 @@ By [蔡嘉平]（本社群的老大）：
 | [Apache DataFusion](https://github.com/apache/datafusion) | Rust | [apache-datafusion] | [Jay Zhan]★ | |
 | [Apache DataFusion Comet](https://github.com/apache/datafusion-comet) | Rust / Scala | [apache-comet]（Private） | [Sean]★ | |
 | [Apache Luovell](https://github.com/apache/luovell)（incubating） | C# | [apache-luovell] | [暐翰] | |
-| [Apache Mahout](https://github.com/apache/mahout) | Python / Rust / CUDA | [apache-mahout] | [冠銘]、[冠澔]、[傑凱]、[咸誠]、[冠華] | |
+| [Apache Mahout](https://github.com/apache/mahout) | Python / Rust / CUDA | [apache-mahout] | [傑凱] | |
 | [Flyte](https://github.com/flyteorg) | Golang / Python | [flyte] | [蘇桓平]★、[吳忠全] | [flyte.md](./mentor-projects-information/flyte.md) |
 | [KubeRay](https://github.com/ray-project/kuberay) | Golang | [kuberay-private]（Private） | [葉乃瑞]、[萬駿澔]、[吳哲御]★ | [kuberay.md](./mentor-projects-information/kuberay.md) |
 | [Ray](https://github.com/ray-project/ray) | Python / C++ | [kuberay-private]（Private） | [林宥呈]、[劉奇聖]、[Rueian]、[陳鼎心]★ | [kuberay.md](./mentor-projects-information/kuberay.md) |
@@ -315,11 +315,7 @@ By [蔡嘉平]（本社群的老大）：
 [蘇桓平]: https://opensource4you.slack.com/team/U050WSFCVC3
 [劉奇聖]: https://opensource4you.slack.com/team/U06CSLLGQNR
 [黃廷堯]: https://opensource4you.slack.com/team/U051KFFF0C9
-[冠銘]: https://opensource4you.slack.com/team/U08FSQR2075
-[冠澔]: https://opensource4you.slack.com/team/U05BJ6M8L4Q
 [傑凱]: https://opensource4you.slack.com/team/U07K36M3P8R
-[咸誠]: https://opensource4you.slack.com/team/U06G0T8RZ6E
-[冠華]: https://opensource4you.slack.com/team/U099N3SPB34
 [熊大]: https://opensource4you.slack.com/team/U057L1EKP47
 [楊承昊（梯口）]: https://opensource4you.slack.com/team/U07QN8DJ3UY
 [邱譯]: https://opensource4you.slack.com/team/U05PQPN19JQ
