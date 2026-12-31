@@ -64,6 +64,7 @@ By [蔡嘉平]（本社群的老大）：
 | [Apache Ozone](https://github.com/apache/ozone) | Java | [apache-ozone] | [李仲恩]★、[李緒成] | |
 | [Apache DataFusion](https://github.com/apache/datafusion) | Rust | [apache-datafusion] | [Jay Zhan]★ | |
 | [Apache DataFusion Comet](https://github.com/apache/datafusion-comet) | Rust / Scala | [apache-comet]（Private） | [Sean]★ | |
+| [Apache Luovell](https://github.com/apache/luovell)（incubating） | C# | [apache-luovell] | [暐翰] | |
 | [Apache Mahout](https://github.com/apache/mahout) | Python / Rust / CUDA | [apache-mahout] | [冠銘]、[冠澔]、[傑凱]、[咸誠]、[冠華] | |
 | [Flyte](https://github.com/flyteorg) | Golang / Python | [flyte] | [蘇桓平]★、[吳忠全] | [flyte.md](./mentor-projects-information/flyte.md) |
 | [KubeRay](https://github.com/ray-project/kuberay) | Golang | [kuberay-private]（Private） | [葉乃瑞]、[萬駿澔]、[吳哲御]★ | [kuberay.md](./mentor-projects-information/kuberay.md) |
@@ -324,6 +325,7 @@ By [蔡嘉平]（本社群的老大）：
 [邱譯]: https://opensource4you.slack.com/team/U05PQPN19JQ
 [Cheng Jacky]: https://opensource4you.slack.com/team/U0BNBF4PYB0
 [Sean]: https://opensource4you.slack.com/team/U050KQWFKRU
+[暐翰]: https://opensource4you.slack.com/team/U0BUSBUSKQB
 [TJian]: https://github.com/tjtanaa
 [sglang]: https://opensource4you.slack.com/archives/C0BR07SG5CY
 [apache-kafka]: https://opensource4you.slack.com/archives/C06MSQ9V4F3
@@ -335,6 +337,7 @@ By [蔡嘉平]（本社群的老大）：
 [cncf-kubernetes]: https://opensource4you.slack.com/archives/C0AC5T6BZHB
 [apache-airflow]: https://opensource4you.slack.com/archives/C07D4L435B5
 [apache-ozone]: https://opensource4you.slack.com/archives/C07PLV9QNLF
+[apache-luovell]: https://opensource4you.slack.com/archives/C0CHUV7NNCU
 [apache-mahout]: https://opensource4you.slack.com/archives/C09U7TR1Z9D
 [flyte]: https://opensource4you.slack.com/archives/C0BDT2B04D9
 [vllm-discord]: https://discord.gg/6RkxUrnCs5
